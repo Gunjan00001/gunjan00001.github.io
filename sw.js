@@ -12,7 +12,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE = 'portfolio-1.20.8';
+const CACHE = 'portfolio-1.21.0';
 const MAX_AGE_MS = 48 * 60 * 60 * 1000; // 48 hour cache limit
 
 // Precached shell: pages, styles, script, backdrop and self hosted fonts.
@@ -20,12 +20,13 @@ const PRECACHE = [
   './',
   'index.html',
   'resume.pdf',
+  'privacy/index.html',
   'projects/asr.html',
   'projects/schluesselbild.html',
   'projects/scene-change-3d.html',
   'projects/rootssecure.html',
-  'style.css?v=1.20.8',
-  'main.js?v=1.20.8',
+  'style.css?v=1.21.0',
+  'main.js?v=1.21.0',
   'assets/robot.webp',
   'assets/space-cupola.webp',
   'assets/fonts/fraunces-latin.woff2',
@@ -82,9 +83,10 @@ async function handle(req, isNavigation, url) {
   const now = Date.now();
   let cached = await cache.match(req);
 
-  // Links like "about" or "./" normalise to the cached index.html copy
-  if (!cached && isNavigation && (url.pathname === '/' || /\/$/.test(url.pathname))) {
-    cached = await cache.match('index.html');
+  // Directory URLs normalise to their own cached index.html copy
+  if (!cached && isNavigation) {
+    if (url.pathname === '/') cached = await cache.match('index.html');
+    else if (/\/$/.test(url.pathname)) cached = await cache.match(url.pathname.slice(1) + 'index.html');
   }
 
   if (cached) {

@@ -621,8 +621,8 @@
   function initCache() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    const inProjects = /\/projects\//.test(location.pathname);
-    const swUrl = inProjects ? '../sw.js' : 'sw.js';
+    const inSubdir = /\/(projects|privacy)\//.test(location.pathname);
+    const swUrl = inSubdir ? '../sw.js' : 'sw.js';
     const register = () => {
       navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' })
         .then(reg => { if (reg && reg.update) reg.update().catch(() => {}); })

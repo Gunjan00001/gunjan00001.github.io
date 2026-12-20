@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.20.8).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-21, release 1.21.0).
 
 ## What this site is
 
@@ -23,7 +23,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 
 ## Controls in place
 
-* **Content Security Policy** (meta tag on all 6 HTML pages: home, four project pages and the branded 404, enforced in browsers):
+* **Content Security Policy** (meta tag on all 7 HTML pages: home, four project pages, privacy and the branded 404, enforced in browsers):
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
   font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
   `'unsafe-inline'` for styles is required by inline `style` attributes and the `<noscript>`
@@ -32,7 +32,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Zero third party runtime requests**: Fraunces and IBM Plex Mono (latin subsets) are self
   hosted as woff2 in `assets/fonts/`; no CDN, no analytics, no remote scripts. This also removes
   Google Fonts from the privacy boundary.
-* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (53 links).
+* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (55 links).
 * **No dangerous sinks**: `main.js` contains no `eval`, `new Function`, `innerHTML`, `outerHTML`,
   `insertAdjacentHTML`, `document.write`, `fetch`, `XMLHttpRequest`, `localStorage`,
   `sessionStorage`, `document.cookie` or `window.open`. Dynamic text is written with
@@ -55,10 +55,15 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Public resume PDF:** `resume.pdf` is intentionally published at the owner's request and
   linked from the contact socials. It contains the phone number and email exactly as supplied in
   the resume; the site HTML does not print the phone number.
-* **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD) are
-  plain text or JSON without executable content.
+* **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD,
+  the `.md` page mirrors) are plain text or JSON without executable content. `middleware.js` and
+  `vercel.json` only serve those `.md` copies with `Content-Type: text/markdown` and
+  `Vary: Accept` when a Vercel request sends `Accept: text/markdown`; GitHub Pages ignores them.
+* **Privacy page:** `/privacy/` is static HTML with a `PrivacyPolicy` JSON-LD block and only
+  states what the site actually does: no cookies, analytics, forms or third party runtime
+  requests, and a same origin service worker cache with a 48 hour cap.
 
-## Checks run (2026-12-16)
+## Checks run (2026-12-21)
 
 | Check | Result |
 |---|---|
@@ -67,9 +72,9 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | JS sink scan (`eval`, `innerHTML`, `document.write`, `fetch`, XHR, storage, cookies, `window.open`) | None found |
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
-| `target="_blank"` without `noopener noreferrer` | None (all 53 links hardened) |
-| CSP present on every page | Yes (6 of 6 HTML pages), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
-| Service worker scope | Root scope, same-origin GET only, 16 precached entries, 48 h TTL expiry refresh verified |
+| `target="_blank"` without `noopener noreferrer` | None (all 55 links hardened) |
+| CSP present on every page | Yes (7 of 7 HTML pages), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
+| Service worker scope | Root scope, same-origin GET only, 17 precached entries (including `privacy/index.html`), 48 h TTL expiry refresh verified |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
 | Live headers `curl -sI https://gunjan00001.github.io/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
 | TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |

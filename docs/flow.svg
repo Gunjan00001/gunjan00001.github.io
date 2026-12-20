@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.20.8 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.21.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -202,7 +202,7 @@
     <text x="64" y="1066">robots.txt</text>
     <text x="170" y="1066" class="s">all crawlers allowed; explicit allows for GPTBot, ClaudeBot, PerplexityBot, CCBot…</text>
     <text x="64" y="1092">sitemap.xml</text>
-    <text x="170" y="1092" class="s">5 URLs · lastmod · referenced from robots.txt</text>
+    <text x="170" y="1092" class="s">6 URLs · lastmod · referenced from robots.txt</text>
     <text x="64" y="1118">llms.txt</text>
     <text x="170" y="1118" class="s">compact profile, resume facts, When to use, skills, 15+ public projects, hero note</text>
     <text x="64" y="1144">llms-full.txt</text>

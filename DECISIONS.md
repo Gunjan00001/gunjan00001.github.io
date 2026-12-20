@@ -2,6 +2,15 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-21 — v1.21.0: privacy page, Markdown negotiation, resume numbers and C++ reconciled
+
+* **Agent scan follow-up:** external is-agentic scan (74/100) and blind recruiter scan (9/10) flagged a missing `/privacy` page, no Markdown content negotiation on the Vercel copy, resume WER numbers absent from the visible pages, and `C++` missing from RootsSecure despite the resume. Fixed all four in the repo; brand discoverability is indexing time only.
+* **Privacy page placement:** `/privacy/` needs to work on GitHub Pages (no clean URLs) and on Vercel. Used `privacy/index.html` with relative assets and footer links from every page; sw.js maps directory navigations to their own cached `index.html` (fixing a latent bug where any trailing slash URL would have served the home page cache); `initCache()` handles both `projects/` and `privacy/` subdirectories.
+* **Markdown negotiation without npm:** Vercel Routing Middleware `middleware.js` uses the documented header-only `x-middleware-rewrite` response (no `@vercel/functions` dependency, repo stays zero dependency / no build step) to serve page-specific `.md` mirrors when `Accept` lists `text/markdown` with q > 0. `vercel.json` sets `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept` and `X-Robots-Tag: noindex, follow` for `.md`. Page-specific mirrors chosen over pointing every page at `llms-full.txt` so agents get the page they asked for; mirrors must stay in sync (AGENTS rule 14). GitHub Pages cannot negotiate, so pages advertise the `.md` files with `<link rel="alternate" type="text/markdown">`.
+* **WER reconciliation (honest reporting):** resume claims 7.52% ternary offline and 11.55% clean / 18.98% other streaming. Verified against the Qwen repo research branch docs: those are 0.6B ternary results on 50 utterance evaluations (offline 7.52 best / 7.63 final after the 28,539 utterance cache; streaming promoted step 1000 state, zero loops). fp16 anchors are 2.24 / 4.61 with target 3.74 / 6.11, so the accuracy gate is still open, the line is marked no go, and main remains at Stage 0. Updated the ASR page, home card, JSON-LD and llms to say exactly that instead of "Stage 1 next". No numbers invented; resume PDF untouched (owner supplied).
+* **RootsSecure C++:** the org READMEs describe Python and Kotlin, but `algo_main` contains `sentinel_edge/vision_cpp/vision_bindings.cpp` (Pybind11, V4L2, OpenCV MOG2, NCNN YOLO, CMake, Vulkan compute, 4 threads) documented in `ALGO_TECHNICAL_SPEC.md` and `sentinel_edge/docs/BUILD.md`. Added C++ / Pybind11 / V4L2 to the RootsSecure page, home card, JSON-LD and llms so the site matches the resume; no unrelated claims added.
+* **Version:** minor bump 1.21.0 (new page + feature). Release commit tagged 1.21.0 and pushed with main.
+
 ## 2026-12-19 — v1.17.0 follow-up: reveal visibility, dead resume link, root user site, share card and 404
 
 * **Reveal visibility audit finding:** default hidden reveal states make full-page screenshot

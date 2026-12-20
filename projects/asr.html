@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1 Bit Speech Recognition · Gunjan Pal</title>
-  <meta name="description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer v2.1.0 with packed 2 bit and sub 1 GB live streaming packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
+  <meta name="description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer v2.1.0 with packed 2 bit and sub 1 GB live streaming packs, and Qwen3 ASR streaming research with fp16 anchors and an open ternary gate (7.52% offline WER, 11.55 / 18.98 at 320 ms).">
   <meta name="theme-color" content="#0a0b0d">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Gunjan Pal">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://gunjan00001.github.io/projects/asr.html">
+  <link rel="alternate" type="text/markdown" href="/projects/asr.md">
   <meta property="og:url" content="https://gunjan00001.github.io/projects/asr.html">
   <meta property="og:site_name" content="Gunjan Pal">
   <meta property="og:title" content="1 Bit Speech Recognition · Gunjan">
-  <meta property="og:description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
+  <meta property="og:description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs, and Qwen3 ASR streaming research with fp16 anchors and an open ternary gate (7.52% offline WER, 11.55 / 18.98 at 320 ms).">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -26,13 +27,13 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.20.8">
+  <link rel="stylesheet" href="../style.css?v=1.21.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "1 Bit Speech Recognition",
-  "description": "Two approaches to low bit speech recognition: Wav2Vec2 Conformer v2.1.0 packed to 2 bit and sub 1 GB weights with a one command local app and live streaming (six deployable packs, default robust v3 profile 2.423% full test clean streaming, 2.58% WER at 1.13 GB) and Qwen3 ASR near binary streaming with stage gates (Stage 0 passed, anchors 2.24 / 4.61 WER at 320 ms).",
+  "description": "Two approaches to low bit speech recognition: Wav2Vec2 Conformer v2.1.0 packed to 2 bit and sub 1 GB weights with a one command local app and live streaming (six deployable packs, default robust v3 profile 2.423% full test clean streaming, 2.58% WER at 1.13 GB) and Qwen3 ASR near binary streaming with stage gates (Stage 0 passed, fp16 anchors 2.24 / 4.61 WER at 320 ms; 0.6B ternary research reaches 7.52% best offline WER and 11.55% clean / 18.98% other streaming on a 50 utterance diagnostic, accuracy gate open).",
   "url": "https://gunjan00001.github.io/projects/asr.html",
   "codeRepository": "https://github.com/Gunjan00001/ASR_1bit",
   "programmingLanguage": "Python",
@@ -92,7 +93,7 @@
         <div class="prose">
           <p>Speech recognition models turn audio into text, and the strong open models store hundreds of millions to billions of learned numbers. Those weights are the size bottleneck when you want speech recognition on a small device or an edge server.</p>
           <p><strong>Approach A (Wav2Vec2 Conformer)</strong> asks how small an existing strong model can get: weights are packed to 2 bit and near binary levels, ablations are logged, and the best operating points ship as deployable packs with a working local web app.</p>
-          <p><strong>Approach B (Qwen3 ASR)</strong> asks how far a newer streaming model family can be pushed toward near binary <strong>{−1, +1}</strong> weights. It is run as a gated research program: baselines and anchors are locked first, and each next stage only starts after the previous gate passes with recorded numbers.</p>
+          <p><strong>Approach B (Qwen3 ASR)</strong> asks how far a newer streaming model family can be pushed toward near binary <strong>{−1, +1}</strong> weights. It is run as a gated research program: baselines and anchors are locked first, and each next stage only starts after the previous gate passes with recorded numbers. Later work on the research branch tested ternary recovery and aligned streaming targets; the accuracy gate stayed open, so main remains at Stage 0.</p>
         </div>
       </div>
     </section>
@@ -116,18 +117,19 @@
         </ol>
         <h3 class="approach-h">Approach B · Qwen3 ASR stage gated loop</h3>
         <ol class="flow-chain">
-          <li><span>Stage 01</span><strong>Streaming audio</strong>Audio arrives in 320 ms chunks at a vLLM server on a T4 GPU running Qwen3 ASR 0.6B and 1.7B, with Qwen3 ForcedAligner 0.6B available for alignment.</li>
-          <li><span>Stage 02</span><strong>Locked baselines</strong>Stage 0 reproduces fp16 streaming baselines and freezes anchors at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute.</li>
-          <li><span>Stage 03</span><strong>Stage gate</strong>Stage 0 passed in v0.2.0. No next stage starts until its gate clears with recorded numbers.</li>
-          <li><span>Stage 04</span><strong>Stage 1 training</strong>Linear layers move to BitLinear style layers and quantisation aware training aims at near binary {−1, +1} weights with a ternary fallback.</li>
-          <li><span>Stage 05</span><strong>Artifacts and branches</strong>Training runs, evaluation reports and configs live in artifacts and docs; stage work stays on per stage branches and only gated work reaches main.</li>
+          <li><span>Stage 01</span><strong>Streaming audio</strong>Audio arrives in 320 ms chunks at a vLLM server on a T4 GPU running Qwen3 ASR 0.6B and 1.7B, with Qwen3 ForcedAligner 0.6B available for word level timestamps.</li>
+          <li><span>Stage 02</span><strong>Locked baselines</strong>Stage 0 reproduces fp16 streaming baselines and freezes anchors at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute (3.74 / 6.11).</li>
+          <li><span>Stage 03</span><strong>Stage gate</strong>Stage 0 passed in v0.2.0. No next stage reaches main until its gate clears with recorded numbers.</li>
+          <li><span>Stage 04</span><strong>BitLinear and recovery</strong>Linear layers move to BitLinear style layers and quantisation aware training aims at near binary {−1, +1} weights with a ternary fallback. Naive ternary QAT collapses, so recovery adds an FFN warm start, attention rollout with a frozen pretrained teacher anchor and repeated cosine cycles on the full 28,539 utterance cache.</li>
+          <li><span>Stage 05</span><strong>Aligned streaming</strong>Forced aligner word timestamps define per chunk targets, so each 320 ms chunk emits exactly the words ending inside it; an append only loop policy stabilises live output.</li>
+          <li><span>Stage 06</span><strong>Outcomes and gate</strong>The 0.6B ternary model reaches 7.52% best offline WER (7.63% final) and 11.55% clean / 18.98% other at 320 ms streaming on a 50 utterance diagnostic. Both stay above the 3.74 / 6.11 target, so the accuracy gate is open and the research line is marked no go; binary reaches 10.70% offline and 18.43% / 25.45% streaming.</li>
         </ol>
         <div class="design-map">
           <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Audio only:</strong> live microphone PCM, uploaded voice notes and recorder files (WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC, 3GP/3GA/AMR, WebM, WMA, AIFF) for Approach A; 320 ms chunks for Approach B. No text prompt or external API is part of either inference path.</p></div>
-          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Approach A:</strong> PyTorch runtime, packed Wav2Vec2 Conformer encoder, CTC decoder, optional word LSTM or trigram rescorer, local Uvicorn service with <code>/app</code> and <code>/</code>, AudioWorklet + WebSocket / HTTP stream bridge, Silero VAD, request micro batcher, logs in <code>logs/app.log</code>. <strong>Approach B:</strong> vLLM streaming server, Qwen3 ASR models, evaluation harness, BitLinear layers and QAT training scripts.</p></div>
+          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Approach A:</strong> PyTorch runtime, packed Wav2Vec2 Conformer encoder, CTC decoder, optional word LSTM or trigram rescorer, local Uvicorn service with <code>/app</code> and <code>/</code>, AudioWorklet + WebSocket / HTTP stream bridge, Silero VAD, request micro batcher, logs in <code>logs/app.log</code>. <strong>Approach B:</strong> vLLM streaming server, Qwen3 ASR models, Qwen3 ForcedAligner, evaluation harness, BitLinear layers, QAT and recovery scripts, aligned streaming targets.</p></div>
           <div class="design-row"><p class="design-label mono">Artifacts</p><p><strong>Weights on disk:</strong> six deployable packs (~6.5 GB total) under <code>deploy/models/*/model_packed.safetensors</code> plus optional word LSTM <code>word_lstm_lm_460h.pt</code> (~76 MB), stored with Git LFS and mirrored as v2.1.0 release assets with <code>SHA256SUMS.assets</code>. Approach B keeps evaluation reports and stage artifacts beside its code.</p></div>
           <div class="design-row"><p class="design-label mono">Outputs</p><p><strong>User facing:</strong> live partials, final transcript, copy and download on <code>/app</code>. <strong>Research facing:</strong> per profile WER/CER tables, robustness matrix, partial WER, RTF, ablation logs and stage gate reports.</p></div>
-          <div class="design-row"><p class="design-label mono">Boundaries</p><p><strong>Honest limits:</strong> 2 bit packing is storage compression and codes expand to FP32 before the linear layer; no low bit inference speedup is claimed and uncached packed inference measured about 20× slower than FP32. The final transcript equals offline WER through two pass finalize, but this is a bounded context stateful approximation rather than exact KV cache streaming. Outputs are lowercase English only. Strict 5 to 10 dB noise gates are not all met. Approach B uses R2T2 only as a published benchmark bar; no R2T2 code or weights are used.</p></div>
+          <div class="design-row"><p class="design-label mono">Boundaries</p><p><strong>Honest limits:</strong> 2 bit packing is storage compression and codes expand to FP32 before the linear layer; no low bit inference speedup is claimed and uncached packed inference measured about 20× slower than FP32. The final transcript equals offline WER through two pass finalize, but this is a bounded context stateful approximation rather than exact KV cache streaming. Outputs are lowercase English only. Strict 5 to 10 dB noise gates are not all met. For Approach B the fp16 anchors are 2.24 / 4.61, and the 0.6B ternary results (7.52% offline, 11.55 / 18.98 streaming on a 50 utterance diagnostic) stay above the +1.5 target, so the accuracy gate remains open and main stays at Stage 0. Approach B uses R2T2 only as a published benchmark bar; no R2T2 code or weights are used.</p></div>
         </div>
       </div>
     </section>
@@ -171,15 +173,19 @@
           </li>
           <li>
             <h3>Lock anchors and pass the gate</h3>
-            <p>Anchors are frozen at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute over fp16. Stage 0 gate <strong>passed</strong> in release v0.2.0.</p>
+            <p>Anchors are frozen at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute over fp16 (3.74 / 6.11). Stage 0 gate <strong>passed</strong> in release v0.2.0.</p>
           </li>
           <li>
-            <h3>Stage 1: BitLinear and QAT</h3>
-            <p>Next stage swaps linear layers for BitLinear style layers and trains with quantization aware training so the model adapts to {−1, +1} weights with a ternary fallback. Stage work lands on per stage branches; main only advances when a gate passes.</p>
+            <h3>Stage 1 and 2: BitLinear, QAT and recovery</h3>
+            <p>Stage 1 swaps linear layers for BitLinear style layers and trains with quantization aware training toward {−1, +1} weights with a ternary fallback. Naive ternary QAT collapses to around 100% WER, so recovery warms up FFN layers, rolls attention out under a frozen pretrained teacher anchor and runs warm restart cosine cycles. On the full 28,539 utterance cache, 0.6B ternary reaches 7.52% best offline WER (7.63% final) on the repo's 50 utterance evaluation; binary reaches 10.70%.</p>
+          </li>
+          <li>
+            <h3>Stage 4: forced alignment for streaming</h3>
+            <p>Qwen3 ForcedAligner timestamps give each 320 ms chunk an explicit target: the words whose end time falls inside that chunk, or silence. An append only loop policy cleans up live output. The promoted 0.6B ternary state reaches 11.55% clean / 18.98% other streaming WER on a 50 utterance diagnostic with zero loops, and the 1.7B line best reaches 15.15% clean / 18.98% other.</p>
           </li>
           <li>
             <h3>Keep the rules visible</h3>
-            <p>R2T2 is used only as a published quality bar; no R2T2 code or weights are used. The plan, stage results and eval anchors live in the repo docs.</p>
+            <p>The +1.5 gate over fp16 is 3.74 clean / 6.11 other, and the ternary numbers stay above it. The accuracy gate is open and the research line is marked no go, so main stays at Stage 0 (v0.2.0) and stage work stays on the research branch. R2T2 is used only as a published quality bar; no R2T2 code or weights are used.</p>
           </li>
         </ol>
       </div>
@@ -197,7 +203,7 @@
           <li><span class="skill">PyAV + soundfile</span><i class="leader" aria-hidden="true"></i><span class="note">phone/voice recorder audio decode fallback</span></li>
           <li><span class="skill">Silero VAD + CTC decoder</span><i class="leader" aria-hidden="true"></i><span class="note">neural VAD, incremental partials, two pass finalize</span></li>
           <li><span class="skill">AudioWorklet + WebSocket / HTTP stream</span><i class="leader" aria-hidden="true"></i><span class="note">live microphone capture and HTTP tunnel fallback</span></li>
-          <li><span class="skill">vLLM + BitLinear / QAT</span><i class="leader" aria-hidden="true"></i><span class="note">Qwen streaming baselines, next stage training</span></li>
+          <li><span class="skill">vLLM + BitLinear / QAT</span><i class="leader" aria-hidden="true"></i><span class="note">Qwen streaming baselines, ternary recovery and QAT</span></li>
           <li><span class="skill">Git LFS + v2.1.0 release assets</span><i class="leader" aria-hidden="true"></i><span class="note">six deployable packs + optional word LSTM</span></li>
           <li><span class="skill">Cluster PBS scripts</span><i class="leader" aria-hidden="true"></i><span class="note">long GPU ablation and eval runs</span></li>
         </ul>
@@ -215,7 +221,9 @@
           <li><strong>Final equals offline through two pass finalize:</strong> streaming final WER reaches 2.46% / 2.73% on the 256 utterance control (2 bit FFN / Strategy A) and 2.58% / 2.74% on full test clean. Default 0.5 s partials measure 10.94% / 8.48%; opt in accurate partials drop partial WER to 7.80% (final unchanged 2.46%) at RTF 0.149 vs 0.069.</li>
           <li><strong>Serving cache now on by default:</strong> each packed layer is expanded once instead of every forward, adding about 1.3 GB device memory (<code>ONEBIT_CACHE_PACKED_WEIGHTS=0</code> disables it). Cached RTF is 0.021/0.020 (0.069/0.068 with the 0.5 s current segment) with identical WER; the uncached path remains 1.02 to 1.23. Packing is still storage compression: codes expand to FP32, no low bit compute speedup is claimed, and uncached packed inference measured about 20× slower than FP32.</li>
           <li><strong>Streaming options:</strong> request micro batching (default 8) shares one encoder forward across concurrent sessions; neural LM rescoring with the word LSTM reaches 2.577% full test clean vs greedy 2.585%, behind the recommended opt in trigram rescoring at 2.49% (~1.9 s per utterance). The encoder recomputation ratio is about 1.96×, not full history recomputation; this is a bounded context stateful approximation, not exact KV cache streaming.</li>
-          <li><strong>Approach B Stage 0 passed (v0.2.0):</strong> fp16 baselines reproduced on a T4, anchors locked at 2.24 WER clean and 4.61 other on 320 ms streaming, goal set at +1.5 absolute. Stage 1 (BitLinear and QAT on 0.6B) is next; R2T2 code and weights are not used.</li>
+          <li><strong>Approach B Stage 0 passed (v0.2.0):</strong> fp16 baselines reproduced on a T4, anchors locked at 2.24 WER clean and 4.61 other on 320 ms streaming, goal set at +1.5 absolute (3.74 / 6.11). R2T2 code and weights are not used.</li>
+          <li><strong>Approach B ternary results:</strong> on the 0.6B model, ternary reaches 7.52% best offline WER (7.63% final) on a 50 utterance evaluation after training on the full 28,539 utterance cache, and 11.55% clean / 18.98% other at 320 ms streaming on a 50 utterance diagnostic (binary: 10.70% offline, 18.43% clean / 25.45% other streaming). The 1.7B ternary line best reaches 15.15% clean / 18.98% other at 320 ms. Offline fp16 references are 2.11% (0.6B) and 1.63% (1.7B), so the gap is quantization damage.</li>
+          <li><strong>Approach B gate status:</strong> the target over fp16 anchors is 3.74 clean / 6.11 other (2.24 + 1.5 and 4.61 + 1.5). Every ternary result sits above it, so the accuracy gate remains open and the research line is marked no go. The default branch stays at Stage 0 (v0.2.0); stage work lives on the research branch. R2T2 code and weights are not used.</li>
         </ul>
       </div>
     </section>
@@ -244,11 +252,11 @@
   </main>
 
   <footer class="foot mono">
-    <span>© 2026 Gunjan Pal</span>
+    <span>© 2026 Gunjan Pal · <a href="../privacy/">Privacy</a></span>
     <span class="foot-status">[ open to product-driven work ]</span>
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.20.8" defer></script>
+  <script src="../main.js?v=1.21.0" defer></script>
 </body>
 </html>

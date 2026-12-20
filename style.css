@@ -1046,6 +1046,8 @@ a, button { touch-action: manipulation; }
 }
 .foot b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .foot-status { color: var(--sage); letter-spacing: .14em; }
+.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line2); transition: color .3s ease, border-color .3s ease; }
+.foot a:hover { color: var(--ink); border-color: var(--ink); }
 
 .toast {
   position: fixed;

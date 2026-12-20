@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RootsSecure · Gunjan Pal</title>
-  <meta name="description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: Raspberry Pi camera nodes detect threats locally and escalate alerts over MQTT to a local first Kotlin command center with photo proof.">
+  <meta name="description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: a hybrid Python and C++ Raspberry Pi vision core detects threats locally and escalates alerts over MQTT to a local first Kotlin command center with photo proof.">
   <meta name="theme-color" content="#0a0b0d">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Gunjan Pal">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://gunjan00001.github.io/projects/rootssecure.html">
+  <link rel="alternate" type="text/markdown" href="/projects/rootssecure.md">
   <meta property="og:url" content="https://gunjan00001.github.io/projects/rootssecure.html">
   <meta property="og:site_name" content="Gunjan Pal">
   <meta property="og:title" content="RootsSecure · Gunjan Pal">
-  <meta property="og:description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: Raspberry Pi camera nodes detect threats locally and escalate alerts over MQTT to a local first Kotlin command center with photo proof.">
+  <meta property="og:description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: a hybrid Python and C++ Raspberry Pi vision core detects threats locally and escalates alerts over MQTT to a local first Kotlin command center with photo proof.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -26,13 +27,13 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.20.8">
+  <link rel="stylesheet" href="../style.css?v=1.21.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "RootsSecure",
-  "description": "Edge AI and Android plot security system for NRI plot owners: Raspberry Pi edge node with MOG2 motion gate and INT8 NCNN YOLO detection plus a 5 frame sustained confidence rule, MQTT telemetry, and a local first Kotlin Android command center built with Jetpack Compose, MVVM, Clean Architecture, HiveMQ and Room.",
+  "description": "Edge AI and Android plot security system for NRI plot owners: Raspberry Pi edge node with a hybrid Python and C++ vision core (Pybind11, V4L2, OpenCV MOG2 motion gate, INT8 NCNN YOLO detection) plus a 5 frame sustained confidence rule, MQTT telemetry, and a local first Kotlin Android command center built with Jetpack Compose, MVVM, Clean Architecture, HiveMQ and Room.",
   "url": "https://gunjan00001.github.io/projects/rootssecure.html",
   "codeRepository": "https://github.com/RootsSecure/algo_main",
   "sameAs": [
@@ -40,8 +41,8 @@
     "https://github.com/RootsSecure/algo_main",
     "https://github.com/RootsSecure/app"
   ],
-  "programmingLanguage": "Python",
-  "keywords": "edge AI, Android, plot security, MQTT, Raspberry Pi, NCNN YOLO, MOG2, INT8, Jetpack Compose, Kotlin, Kivy, local first, NRI plot owners",
+  "programmingLanguage": ["Python", "C++", "Kotlin"],
+  "keywords": "edge AI, Android, plot security, MQTT, Raspberry Pi, NCNN YOLO, MOG2, INT8, C++, Pybind11, V4L2, hybrid Python C++, Jetpack Compose, Kotlin, Kivy, local first, NRI plot owners",
   "author": {
     "@type": "Person",
     "@id": "https://gunjan00001.github.io/#person",
@@ -106,9 +107,9 @@
           <p>RootsSecure is split into a local sensing tier on a Raspberry Pi, an MQTT transport tier over the Pi's local Wi Fi hotspot, and an Android command center with a Python desktop companion. The system evaluates on site first and only escalates compact JSON messages that pass the confidence rule.</p>
         </div>
         <ol class="flow-chain">
-          <li><span>Stage 01</span><strong>Camera capture</strong>A Raspberry Pi camera watches the plot continuously; each frame enters the local edge vision pipeline.</li>
-          <li><span>Stage 02</span><strong>Motion gate</strong>MOG2 background subtraction drops static frames to save compute and memory; only frames with motion move forward.</li>
-          <li><span>Stage 03</span><strong>Detect and validate</strong>INT8 NCNN YOLO models detect JCB machines, tractors and humans; the Logic Engine requires sustained confidence, the 5 frame rule, before accepting an event.</li>
+          <li><span>Stage 01</span><strong>Camera capture</strong>A native C++ core built with Pybind11 opens the Raspberry Pi camera over V4L2 and reads frames on a dedicated capture thread with mutex and atomic guards, so each frame enters the local pipeline without stalling Python.</li>
+          <li><span>Stage 02</span><strong>Motion gate</strong>The C++ core applies OpenCV MOG2 background subtraction and drops static frames to save compute and memory; only frames whose changed pixel ratio passes the gate move forward.</li>
+          <li><span>Stage 03</span><strong>Detect and validate</strong>INT8 NCNN YOLO models detect JCB machines, tractors and humans in the C++ core; the Logic Engine requires sustained confidence, the 5 frame rule, before accepting an event.</li>
           <li><span>Stage 04</span><strong>Alert packaging</strong>An accepted event becomes a structured JSON alert with a 1080p photo proof and AI reasoning attached for the phone view.</li>
           <li><span>Stage 05</span><strong>MQTT transport</strong>paho-mqtt publishes alerts on <code>sentinel/+/alerts</code> through the local broker at <code>192.168.4.1:1883</code>; hourly hardware health (CPU temperature, battery level) goes on <code>sentinel/+/heartbeat</code>.</li>
           <li><span>Stage 06</span><strong>Android data layer</strong>HiveMQ keeps a local socket to the Pi, the domain layer classifies severity and connection state, and Room caches alerts for offline review.</li>
@@ -117,11 +118,11 @@
         </ol>
         <div class="design-map">
           <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Edge:</strong> live camera frames on the Raspberry Pi. <strong>Transport:</strong> security event JSON on <code>sentinel/+/alerts</code> and hourly health JSON on <code>sentinel/+/heartbeat</code>. <strong>Desktop tooling:</strong> simulated sample telemetry when no broker is present.</p></div>
-          <div class="design-row"><p class="design-label mono">Edge node (algo_main)</p><p><strong>Pipeline:</strong> Raspberry Pi camera, OpenCV MOG2 motion gate, INT8 NCNN YOLO detection for JCB machines, tractors and humans, 5 frame sustained confidence Logic Engine, paho-mqtt publisher and local broker on the Pi hotspot.</p></div>
+          <div class="design-row"><p class="design-label mono">Edge node (algo_main)</p><p><strong>Hybrid Python/C++:</strong> <code>sentinel_edge/vision_cpp/vision_bindings.cpp</code> builds <code>sentinel_vision.so</code> with Pybind11 and CMake; the C++ core runs the V4L2 capture thread, MOG2 motion gate and INT8 NCNN YOLO inference with Vulkan compute and 4 threads. The Python layer owns rules, paho-mqtt publishing, logging and the local broker on the Pi hotspot; the 5 frame sustained confidence Logic Engine gates alerts.</p></div>
           <div class="design-row"><p class="design-label mono">Android app (app)</p><p><strong>Clean Architecture:</strong> Jetpack Compose UI with MVVM and StateFlow, pure domain rules for severity and connection, HiveMQ MQTT socket, Room offline cache and a persistent background service. Native Kotlin classes such as <code>LiveCameraActivity.kt</code> open the live camera view.</p></div>
           <div class="design-row"><p class="design-label mono">Privacy boundary</p><p><strong>Local first:</strong> the phone talks straight to the Raspberry Pi over the local Wi Fi hotspot; no data goes to Google, AWS or another cloud provider, and internet is not required for alerts while on the same network as the Pi.</p></div>
           <div class="design-row"><p class="design-label mono">Failure handling</p><p><strong>Fewer false alarms:</strong> the motion gate ignores static frames and the 5 frame rule rejects birds or shadows that do not persist. <strong>Missed screen time:</strong> alerts still arrive with the screen off or the app closed because the background service owns the socket.</p></div>
-          <div class="design-row"><p class="design-label mono">Status</p><p><strong>Two MIT licensed repos:</strong> algo_main (Python 3.12 with GitHub Actions CI) and app (Kotlin), started and last updated in April 2026. Both sides read the same JSON alert contract over MQTT.</p></div>
+          <div class="design-row"><p class="design-label mono">Status</p><p><strong>Two MIT licensed repos:</strong> algo_main (hybrid Python 3.12 and C++, with GitHub Actions CI) and app (Kotlin), started and last updated in April 2026. Both sides read the same JSON alert contract over MQTT.</p></div>
         </div>
       </div>
     </section>
@@ -133,7 +134,7 @@
         <ol class="steps">
           <li>
             <h3>Edge sensing on a Raspberry Pi (algo_main)</h3>
-            <p>The Python edge layer runs a dual stage vision pipeline on site. A <strong>MOG2 motion gate</strong> drops static frames to save processing, and only when motion appears do quantised <strong>INT8 NCNN YOLO</strong> models run to detect objects such as JCB machines, tractors and humans. An edge Logic Engine then requires sustained confidence, the <strong>5 frame rule</strong>, before escalating, so birds or shadows do not turn into false alarms.</p>
+            <p>The edge repo uses a hybrid Python and C++ architecture. A native C++ core (<code>sentinel_edge/vision_cpp/vision_bindings.cpp</code>, built with Pybind11 and CMake into <code>sentinel_vision.so</code>) reads frames through V4L2 on its own capture thread and runs the vision pipeline, while Python orchestrates rules, MQTT, logging and system services. A <strong>MOG2 motion gate</strong> drops static frames to save processing, and only when motion appears do quantised <strong>INT8 NCNN YOLO</strong> models run with Vulkan compute and 4 threads to detect objects such as JCB machines, tractors and humans. An edge Logic Engine then requires sustained confidence, the <strong>5 frame rule</strong>, before escalating, so birds or shadows do not turn into false alarms.</p>
           </li>
           <li>
             <h3>MQTT telemetry transport</h3>
@@ -156,7 +157,8 @@
       <div>
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
-          <li><span class="skill">Python 3.12 (algo_main)</span><i class="leader" aria-hidden="true"></i><span class="note">edge pipeline, background service, Kivy UI</span></li>
+          <li><span class="skill">Python 3.12 (algo_main)</span><i class="leader" aria-hidden="true"></i><span class="note">rules, MQTT, background service, Kivy UI</span></li>
+          <li><span class="skill">C++ + Pybind11 (algo_main native core)</span><i class="leader" aria-hidden="true"></i><span class="note">V4L2 capture thread, MOG2, NCNN YOLO INT8, sentinel_vision.so</span></li>
           <li><span class="skill">OpenCV MOG2 + NCNN YOLO INT8</span><i class="leader" aria-hidden="true"></i><span class="note">motion gate, on device object detection, 5 frame rule</span></li>
           <li><span class="skill">MQTT (paho-mqtt / HiveMQ)</span><i class="leader" aria-hidden="true"></i><span class="note">alerts and heartbeat topics over the local Pi network</span></li>
           <li><span class="skill">Kotlin + Jetpack Compose</span><i class="leader" aria-hidden="true"></i><span class="note">native Android command center, MVVM, StateFlow</span></li>
@@ -172,8 +174,8 @@
       <div>
         <h2>Where the project stands</h2>
         <ul class="facts">
-          <li><strong>Two MIT licensed public repos</strong> under the RootsSecure organisation: <code>algo_main</code> (Python 3.12, with a GitHub Actions CI workflow) and <code>app</code> (Kotlin). Both were started in April 2026 and last updated in April 2026.</li>
-          <li><strong>Edge vision with fewer false alarms:</strong> a MOG2 motion gate filters static frames, then INT8 NCNN YOLO models detect JCB machines, tractors and humans, and the Logic Engine waits for a sustained 5 frame confidence signal before escalating.</li>
+          <li><strong>Two MIT licensed public repos</strong> under the RootsSecure organisation: <code>algo_main</code> (hybrid Python 3.12 and C++ native vision core, with a GitHub Actions CI workflow) and <code>app</code> (Kotlin). Both were started in April 2026 and last updated in April 2026.</li>
+          <li><strong>Edge vision with fewer false alarms:</strong> a native C++ core runs V4L2 capture, a MOG2 motion gate over static frames and INT8 NCNN YOLO detection for JCB machines, tractors and humans; the Logic Engine waits for a sustained 5 frame confidence signal before escalating.</li>
           <li><strong>Local first privacy posture:</strong> the Android app talks straight to the Raspberry Pi over the local Wi Fi hotspot without sending private data to Google, AWS or another cloud provider; internet is not required for alerts while on the same network as the Pi.</li>
           <li><strong>Alerts that stay useful offline:</strong> a persistent background service receives alerts with the screen off or app closed, Room stores them on device, and a 1080p photo arrives with AI reasoning such as a JCB machine detected for more than five minutes.</li>
           <li><strong>Telemetry and health:</strong> hourly heartbeat messages carry hardware health such as CPU temperature and battery level on <code>sentinel/+/heartbeat</code>, alongside event payloads on <code>sentinel/+/alerts</code>.</li>
@@ -204,11 +206,11 @@
   </main>
 
   <footer class="foot mono">
-    <span>© 2026 Gunjan Pal</span>
+    <span>© 2026 Gunjan Pal · <a href="../privacy/">Privacy</a></span>
     <span class="foot-status">[ open to product-driven work ]</span>
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.20.8" defer></script>
+  <script src="../main.js?v=1.21.0" defer></script>
 </body>
 </html>

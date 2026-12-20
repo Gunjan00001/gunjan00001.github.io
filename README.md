@@ -20,7 +20,9 @@ This site is built to be read by people and by machines:
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).
 * **`robots.txt`** explicitly allows search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google Extended, CCBot and more).
-* **`sitemap.xml`** lists all 5 content pages. The repo is the GitHub user site (`gunjan00001.github.io`), so `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` live at the host root. Browser title is `Gunjan Pal Portfolio`.
+* **`sitemap.xml`** lists all 6 content pages (home, four project pages and `/privacy/`). The repo is the GitHub user site (`gunjan00001.github.io`), so `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` live at the host root. Browser title is `Gunjan Pal Portfolio`.
+* **Privacy page:** `/privacy/` is served from `privacy/index.html`, linked from every footer, precached, and states the plain facts: no cookies, no analytics, no forms, no third party runtime requests, and a same origin service worker cache only.
+* **Markdown content negotiation:** `middleware.js` on Vercel serves the `.md` copy beside each page (with `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept`) when a client sends `Accept: text/markdown`; static hosts like GitHub Pages serve the same copies at their `.md` URLs and every page also declares `<link rel="alternate" type="text/markdown">`.
 * **Share card, 404 and resume:** `assets/og.jpg` (1200x630) powers `og:image` and `twitter:image`; a branded `404.html` handles bad URLs; `llms.txt` has a When to use section; Resume opens `resume.pdf` (185 KB, precached).
 * **Share card, 404 and resume:** `assets/og.jpg` (1200x630) powers `og:image` and `twitter:image` for link previews; a branded `404.html` handles bad URLs; `llms.txt` includes an explicit "When to use" section; the Resume link opens [`resume.pdf`](resume.pdf) (185 KB, precached for offline).
 * Every page has a canonical URL, author meta and plain semantic HTML. All content is real text, no text baked into images.
@@ -38,7 +40,7 @@ Fastest path for an agent: read `https://gunjan00001.github.io/llms-full.txt`.
 * **Why you should hire me**: four evidence backed reasons plus one-line leadership and achievement lists with the right-side notes removed: Technical Head, CICR Robotics Club (Jan 2025 to Present); Management Head, Dronotics Drone Club (Aug 2026 to Present); Coordinator, Jaypee Youth Club (Nov 2024 to Present); Winner, Droidrun Devsprint 2026; Finalist, Sky Maneuver Drone Competition. The About section carries one concise resume bio and a rotating bench line, and the Contact socials list GitHub, LinkedIn `(7,500+ connections)`, Resume and X without a separate connections line.
 * **Muted palette**: cool graphite black, warm paper ink, and four earth toned accents (ochre, sage, heather, clay) that morph as you move between sections. No neon, no background grid.
 * **Phone, tablet and desktop**: fluid type, single column layouts under 900px, bottom pill nav on small screens, larger tap targets on touch, compressed hero for short landscape screens, wider layout for large monitors.
-* **Cache with a 48 hour limit**: a same-origin service worker (`sw.js`) precaches the pages, `resume.pdf`, styles, script, robot and cupola images and fonts (16 entries), serves them cache-first for up to 48 hours, then refreshes from the network. Each release bumps the cache name and `?v=` query so updates appear on the next visit instead of waiting out the limit.
+* **Cache with a 48 hour limit**: a same-origin service worker (`sw.js`) precaches the pages, `resume.pdf`, the privacy page, styles, script, robot and cupola images and fonts (17 entries), serves them cache-first for up to 48 hours, then refreshes from the network. Each release bumps the cache name and `?v=` query so updates appear on the next visit instead of waiting out the limit.
 * **Respectful defaults**: `prefers-reduced-motion` gets a still frame and static content, touch devices skip cursor and tilt, everything works without JavaScript.
 
 ## Projects
@@ -69,7 +71,10 @@ Zero dependencies. No build step. No npm. No framework.
 | File | Role |
 |---|---|
 | `index.html` | Main page content and structure |
+| `privacy/index.html` | Privacy page served at `/privacy/` (footer linked, precached) |
 | `projects/*.html` | Four main project deep dive pages (compact weekend build entries live in `index.html`) |
+| `index.md`, `projects/*.md`, `privacy/index.md` | Markdown copies for content negotiation and direct agent reads |
+| `middleware.js`, `vercel.json` | Vercel Routing Middleware + Markdown content type headers (ignored on GitHub Pages) |
 | `style.css` | Design tokens, layout, CSS animations |
 | `main.js` | Shared rAF scheduler, hero bot pointer tilt + tap hop, hero name parallax, text scramble, typewriter, counters, tilt, magnetic button, cursor, nav and accent observer, copy to clipboard, clock, cache registration |
 | `resume.pdf` | Public resume PDF (185 KB, linked from the contact socials and precached) |
@@ -98,6 +103,10 @@ For the project pages open `projects/asr.html` (or click any card title).
 Static hosting on **GitHub Pages** as the user site `gunjan00001.github.io` (repo
 `Gunjan00001/gunjan00001.github.io`, source: `main`, folder `/`). Any static host works the same:
 Netlify, Vercel, Cloudflare Pages, publish the repository root with no build command.
+On Vercel, `middleware.js` runs Routing Middleware before the static files so `Accept: text/markdown`
+returns the matching `.md` copy with `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept`;
+`vercel.json` sets those headers plus `X-Robots-Tag: noindex` for the `.md` files and rewrites
+`/privacy` to `/privacy/index.html`. GitHub Pages ignores both files and serves the `.md` copies directly.
 
 ## Updating content
 

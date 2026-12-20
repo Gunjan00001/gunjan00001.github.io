@@ -21,11 +21,13 @@ flowchart TD
     RS["resume.pdf public resume · precached"]
     NF["404.html branded not found · assets/og.jpg share card"]
     PR["projects/*.html · 4 main project pages"]
+    PV["privacy/index.html · /privacy/ policy page"]
     CSS["style.css + assets/space-cupola.webp + robot.webp"]
     JS["main.js"]
     F["assets/fonts/*.woff2 · self hosted"]
     D["docs/ + README + AGENTS + DECISIONS + COLORS + SECURITY + logs"]
-    AG["robots.txt · sitemap.xml · llms.txt · llms-full.txt · .well-known/security.txt"]
+    AG["robots.txt · sitemap.xml · llms.txt · llms-full.txt · .well-known/security.txt · *.md mirrors"]
+    MW["Vercel: middleware.js Accept text/markdown → .md copy · vercel.json headers"]
   end
 
   subgraph RUNTIME["Browser runtime"]
@@ -52,7 +54,7 @@ flowchart TD
       Q["tap < 6 px outside links → .is-happy CSS hop · reduced motion static"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
-      C1["install: precache 16 shell files (incl resume.pdf), stamp x-sw-stored, skipWaiting"]
+      C1["install: precache 17 shell files (incl resume.pdf + privacy), stamp x-sw-stored, skipWaiting"]
       C2["fetch: cache-first while < 48 h · expired → network refresh"]
       C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
     end
@@ -72,8 +74,10 @@ flowchart TD
   subgraph AGENT["Agent and SEO layer"]
     SEO1["JSON-LD ProfilePage + Person + ItemList · SoftwareSourceCode per project"]
     SEO2["Canonical + OG + author + robots meta"]
-    SEO3["robots.txt open to AI crawlers · sitemap.xml 5 URLs"]
+    SEO3["robots.txt open to AI crawlers · sitemap.xml 6 URLs"]
     SEO4["llms.txt compact · llms-full.txt full site text"]
+    SEO5["Markdown content negotiation: link rel alternate + Vercel middleware → .md copies"]
+    SEO6["PrivacyPolicy JSON-LD + footer privacy link on every page"]
   end
 
   subgraph SEC["Security and quality gates"]
@@ -168,13 +172,18 @@ flowchart TD
 * Project pages (4): plain-words lede → The idea → System design & data flow (`.flow-chain`
   stages + `.design-map` inputs, components, artifacts, outputs, boundaries) → How it works
   (numbered steps) → Stack → Results / status → Reading (real papers) → next / all projects.
+* Privacy page (`privacy/index.html`, served at `/privacy/`): plain words lede → what the site
+  collects → hosting logs → service worker cache → email and outbound links → changes → home / work.
 
 ### 7. Agent and crawler flow
 Crawlers and AI agents hit `robots.txt` (all allowed, explicit AI bot entries) and `sitemap.xml`,
 then read the HTML (real text, JSON-LD `ProfilePage` + `Person` + `ItemList` on the home page,
-`SoftwareSourceCode` on each project page). LLM agents can skip the HTML and read `llms.txt` for
-a compact index or `llms-full.txt` for the entire profile and every project write-up. All of
-these stay in sync with visible copy by rule (`AGENTS.md` rule 14).
+`SoftwareSourceCode` on each project page, `PrivacyPolicy` on `/privacy/`). LLM agents can skip the
+HTML and read `llms.txt` for a compact index or `llms-full.txt` for the entire profile and every
+project write-up. Each page also declares `<link rel="alternate" type="text/markdown">`; on Vercel,
+`middleware.js` serves the matching `.md` copy when the request sends `Accept: text/markdown`
+(`vercel.json` sets `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept` and `noindex`).
+All of these stay in sync with visible copy by rule (`AGENTS.md` rule 14).
 
 ### 8. Release flow
 Edit → append `logs.md` → sync docs/llms/JSON-LD → bump the `?v=X.Y.Z` query on `style.css` and
@@ -184,9 +193,9 @@ GitHub Pages builds → verify the live site returns 200 with the new assets.
 
 ### 9. Cache limiter flow (sw.js, 48 hours)
 1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
-   (`../sw.js` from project pages), with `updateViaCache: 'none'` and an immediate
+   (`../sw.js` from project and privacy pages), with `updateViaCache: 'none'` and an immediate
    `registration.update()`.
-2. `install` fetches the 16 precache entries (home, index.html, resume.pdf, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
+2. `install` fetches the 17 precache entries (home, index.html, resume.pdf, privacy/index.html, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
    with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
    `activate` deletes old `portfolio-*` caches and claims clients.
 3. Each same-origin GET navigation or static asset is served **cache-first** while its
