@@ -409,3 +409,10 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **What changed:** photo border rounded (card 1.7rem, image 1.15rem) with dashed outer ring, accent dot and caption rule so it no longer looks naked; on tablet and phone the contact photo is centered under the copy; the seeking status paragraph was removed from the Contact section only. Explicit status stays in hero/footer short form and OG/JSON-LD, llms files, agent.txt, index.md and README full form.
 - **Why:** owner asked for rounded borders and a design around the picture, center alignment on phone and tablet, and removal of the Contact section status block shown in the crop.
 - **Verified locally:** desktop 1440x900 screenshot and computed styles (card 336px, image radius 18.4px, card radius 27.2px, dashed ring, caption centered); phone 375x812 screenshot and geometry (figure center 188 equals wrap center 188, card 256px, caption centered, no overflow); `.contact-avail` absent; HTML/CSS/JS checks and middleware tests still pass. Live Vercel checks after push.
+
+
+## 2026-12-21 — v1.22.2: correct drone photo caption and alt to hexacopter
+
+- **Files:** `index.html` (photo alt `Gunjan Pal holding a hexacopter drone on a field at JIIT Noida`; caption `with the hexacopter at JIIT Noida`; `?v=1.22.2`), `README.md`, `AGENTS.md`, `docs/ARCHITECTURE.md` (current photo descriptions changed to hexacopter), `sw.js` (cache `portfolio-1.22.2`, `?v=1.22.2`, 18 entries unchanged), `404.html`, `privacy/index.html`, `projects/asr.html`, `rootssecure.html`, `scene-change-3d.html`, `schluesselbild.html` (`?v=1.22.2`), `SECURITY.md` (release 1.22.2), `docs/flow.svg` (v1.22.2), `docs/AUDIT-2026-12-18.md` (Addendum 25), `DECISIONS.md`, `logs.md`. Tag `1.22.2`. Old logs/audit entries keep the earlier wording.
+- **Why:** owner corrected that the drone in the photo is a hexacopter, not a quadcopter. Fixed visible alt text, caption and current docs.
+- **Verified:** `?v=1.22.2` on all 7 HTML pages, JSON-LD valid, middleware tests 4/4, `node --check` passes; live Vercel deploy checked after push.

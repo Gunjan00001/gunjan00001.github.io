@@ -2,6 +2,10 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-21 — v1.22.2: hexacopter wording correction
+
+* Owner corrected the drone type in the contact photo: it is a hexacopter, not a quadcopter. Updated the image alt text, caption and current docs (README, AGENTS, ARCHITECTURE); historical log/audit entries left as written and superseded here. Patch release 1.22.2, cache and asset queries bumped, 18 precache entries unchanged.
+
 ## 2026-12-21 — v1.22.1: frame the contact photo, center on tablet/phone, drop Contact status line
 
 * **Photo design:** owner said the contact photo looked "too naked" and asked for rounded borders plus a design around it. Kept the photo as one local WebP; added a rounded tinted card, rounded image corners, a dashed offset rounded ring, a clay accent dot on the top edge, soft shadow and a centered caption rule using only existing muted earth tokens (no new colours, no neon).

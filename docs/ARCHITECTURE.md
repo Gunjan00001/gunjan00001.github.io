@@ -45,7 +45,7 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 ├─ assets/
 │  ├─ robot.webp              hero robot cutout with thruster jets (transparent WebP, 908x903)
 │  ├─ space-cupola.webp       graded hero backdrop (cupola, bright Earth horizon, warm lights)
-│  ├─ gunjan-drone.webp       contact section photo: Gunjan holding a quadcopter at JIIT Noida (800x800)
+│  ├─ gunjan-drone.webp       contact section photo: Gunjan holding a hexacopter at JIIT Noida (800x800)
 │  ├─ og.jpg                  Open Graph / Twitter share card (1200x630 JPEG, graded cupola + thruster robot)
 │  └─ fonts/                  5 woff2 latin subsets (Fraunces, IBM Plex Mono)
 ├─ docs/
@@ -286,7 +286,7 @@ whole site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.22.1` (bump with every release) |
+| Cache name | `portfolio-1.22.2` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (18 entries) | `./`, `index.html`, `resume.pdf`, `privacy/index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, `assets/gunjan-drone.webp`, five `assets/fonts/*.woff2` |
@@ -307,7 +307,7 @@ whole site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.1` becomes `portfolio-1.23.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.2` becomes `portfolio-1.23.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
@@ -315,7 +315,7 @@ Vercel answers with `Cache-Control: public, max-age=0, must-revalidate`, so HTML
 request while the service worker still serves its cached copy until the new worker activates.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.22.1` with 18 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.22.2` with 18 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project and
 privacy pages were controlled by the same root worker.
 

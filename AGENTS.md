@@ -123,7 +123,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `assets/robot.webp` | Hero robot cutout with thruster jets (transparent WebP, 908x903, ~105 KB). |
 | `assets/space-cupola.webp` | Hero backdrop: graded space station cupola over a bright Earth horizon with warm lights (1672x941, ~144 KB). |
 | `assets/og.jpg` | Open Graph / Twitter share card (1200x630 JPEG, graded cupola + thruster robot + name, ~124 KB). |
-| `assets/gunjan-drone.webp` | Contact section photo: Gunjan holding a quadcopter at JIIT Noida (800x800 WebP, ~111 KB). |
+| `assets/gunjan-drone.webp` | Contact section photo: Gunjan holding a hexacopter at JIIT Noida (800x800 WebP, ~111 KB). |
 | `resume.pdf` | Public resume PDF (185 KB, owner supplied), linked from contact socials and precached. |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
