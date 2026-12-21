@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-21, release 1.22.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-21, release 1.22.1).
 
 ## What this site is
 

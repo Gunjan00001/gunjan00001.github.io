@@ -2,6 +2,13 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-21 — v1.22.1: frame the contact photo, center on tablet/phone, drop Contact status line
+
+* **Photo design:** owner said the contact photo looked "too naked" and asked for rounded borders plus a design around it. Kept the photo as one local WebP; added a rounded tinted card, rounded image corners, a dashed offset rounded ring, a clay accent dot on the top edge, soft shadow and a centered caption rule using only existing muted earth tokens (no new colours, no neon).
+* **Alignment:** desktop stays right aligned; at ≤900px (tablet and phone) the card is centered with `justify-self: center; text-align: center`, verified at 375px where figure center equals wrap center. Phone keeps narrower 16rem max width.
+* **Contact status line removed:** owner sent a crop of the uppercase seeking block under CONTACT and asked to remove it from the Contact section. Deleted `.contact-avail` markup and CSS; the explicit paid internship status remains in hero status/footer (short) and OG/JSON-LD, `llms.txt`, `llms-full.txt`, `agent.txt`, `index.md` and README (full), so the agent matching requirement from v1.22.0 still holds.
+* **Release:** patch bump 1.22.1 (design/bug fix). Tag and push main; Vercel deploys.
+
 ## 2026-12-21 — v1.22.0: Vercel host everywhere, agent.txt, explicit status, contact photo, counter fix
 
 * **Host decision:** the live site is `https://gunjan-portfolio-zeta.vercel.app/` (Vercel deploy of `Gunjan00001/portfolio_01`); the old `https://gunjan00001.github.io` host returns "There isn't a GitHub Pages site here." Replaced the host across every public page, JSON-LD, canonical/OG URL, Markdown mirror, sitemap, robots, security.txt, llms files and privacy text. Historical `logs.md`, `DECISIONS.md` and old audit addenda left unchanged (append only). The privacy hosting section now names Vercel and links `https://vercel.com/legal/privacy-notice` instead of GitHub.
