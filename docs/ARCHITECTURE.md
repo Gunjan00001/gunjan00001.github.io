@@ -286,7 +286,7 @@ whole site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.22.2` (bump with every release) |
+| Cache name | `portfolio-1.22.3` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (18 entries) | `./`, `index.html`, `resume.pdf`, `privacy/index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, `assets/gunjan-drone.webp`, five `assets/fonts/*.woff2` |
@@ -307,7 +307,7 @@ whole site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.2` becomes `portfolio-1.23.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.3` becomes `portfolio-1.23.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
@@ -315,7 +315,7 @@ Vercel answers with `Cache-Control: public, max-age=0, must-revalidate`, so HTML
 request while the service worker still serves its cached copy until the new worker activates.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.22.2` with 18 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.22.3` with 18 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project and
 privacy pages were controlled by the same root worker.
 

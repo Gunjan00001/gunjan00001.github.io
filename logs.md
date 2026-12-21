@@ -416,3 +416,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Files:** `index.html` (photo alt `Gunjan Pal holding a hexacopter drone on a field at JIIT Noida`; caption `with the hexacopter at JIIT Noida`; `?v=1.22.2`), `README.md`, `AGENTS.md`, `docs/ARCHITECTURE.md` (current photo descriptions changed to hexacopter), `sw.js` (cache `portfolio-1.22.2`, `?v=1.22.2`, 18 entries unchanged), `404.html`, `privacy/index.html`, `projects/asr.html`, `rootssecure.html`, `scene-change-3d.html`, `schluesselbild.html` (`?v=1.22.2`), `SECURITY.md` (release 1.22.2), `docs/flow.svg` (v1.22.2), `docs/AUDIT-2026-12-18.md` (Addendum 25), `DECISIONS.md`, `logs.md`. Tag `1.22.2`. Old logs/audit entries keep the earlier wording.
 - **Why:** owner corrected that the drone in the photo is a hexacopter, not a quadcopter. Fixed visible alt text, caption and current docs.
 - **Verified:** `?v=1.22.2` on all 7 HTML pages, JSON-LD valid, middleware tests 4/4, `node --check` passes; live Vercel deploy checked after push.
+
+
+## 2026-12-21 — v1.22.3: README agent section cleanup (docs only)
+
+- **Files:** `README.md` (merged the duplicated "Share card, 404 and resume" bullet into one; JSON-LD line now mentions the `PrivacyPolicy` block on `/privacy/`), `sw.js` (cache `portfolio-1.22.3`, `?v=1.22.3`), all 7 HTML pages (`?v=1.22.3`), `SECURITY.md` (release 1.22.3), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.22.3), `logs.md`. Tag `1.22.3`.
+- **Why:** remove duplicated README documentation and record a small docs contribution on the public repo profile.
