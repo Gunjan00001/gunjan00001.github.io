@@ -1,6 +1,6 @@
 # 3D Scene Change Detection · Gunjan Pal
 
-Canonical: https://gunjan00001.github.io/projects/scene-change-3d.html
+Canonical: https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.html
 Repo: https://github.com/Gunjan00001/Humanoid
 
 In plain words: film a room with your phone, change something in it, film it again. This system builds one 3D model of the room and tells you what moved, what appeared and what left.
@@ -17,7 +17,7 @@ In plain words: film a room with your phone, change something in it, film it aga
 ## Results (frozen v1.0.0)
 
 * 10 of 14 true changes found across six development scenes (71.4% recall, 4 extras); 2 of 5 on a held out pair.
-* SceneDiff external benchmark: 0.0000 obj/sc AP; 13 of 20 validation pairs unprocessable, the rest had no true positives; even perfect ground truth masks scored only 0.1147 through the adapter. The pipeline is tuned for small tabletop scenes and the limits are published on purpose.
+* SceneDiff external benchmark: 0.0000 obj/sc AP because this pipeline is tuned for small tabletop scenes, not full room scans. 13 of 20 validation pairs were unprocessable, the rest had no true positives, and even perfect ground truth masks scored only 0.1147 through the adapter, so the adapter is not the cause. The limits are published on purpose.
 
 ## References
 

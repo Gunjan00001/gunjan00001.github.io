@@ -237,10 +237,14 @@
     els.forEach(el => {
       const to = parseInt(el.dataset.to, 10) || 0;
       const pad = parseInt(el.dataset.pad, 10) || 0;
-      el.textContent = padNum(reduce ? to : 0, pad);
+      // HTML already carries the final value so no-JS and full-page readers never see 00.
       if (reduce) return;
 
+      let started = false;
       const start = () => {
+        if (started) return;
+        started = true;
+        el.textContent = padNum(0, pad);
         tweens.push({ el, to, pad, t0: performance.now(), dur: 1500 });
         wake();
       };

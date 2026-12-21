@@ -1,6 +1,6 @@
 # RootsSecure · Gunjan Pal
 
-Canonical: https://gunjan00001.github.io/projects/rootssecure.html
+Canonical: https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.html
 Org: https://github.com/RootsSecure
 Repos: https://github.com/RootsSecure/algo_main (hybrid Python and C++ edge platform) and https://github.com/RootsSecure/app (Kotlin Android command center)
 

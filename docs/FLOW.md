@@ -16,18 +16,19 @@ flowchart TD
     C["Search and AI crawlers: robots.txt, sitemap.xml"]
   end
 
-  subgraph PAGES["GitHub Pages · static CDN · HTTPS + HSTS"]
+  subgraph PAGES["Vercel · static CDN · HTTPS + HSTS"]
     H["index.html (served from host root /)"]
     RS["resume.pdf public resume · precached"]
     NF["404.html branded not found · assets/og.jpg share card"]
     PR["projects/*.html · 4 main project pages"]
     PV["privacy/index.html · /privacy/ policy page"]
+    PH["assets/gunjan-drone.webp · contact photo · precached"]
     CSS["style.css + assets/space-cupola.webp + robot.webp"]
     JS["main.js"]
     F["assets/fonts/*.woff2 · self hosted"]
     D["docs/ + README + AGENTS + DECISIONS + COLORS + SECURITY + logs"]
-    AG["robots.txt · sitemap.xml · llms.txt · llms-full.txt · .well-known/security.txt · *.md mirrors"]
-    MW["Vercel: middleware.js Accept text/markdown → .md copy · vercel.json headers"]
+    AG["robots.txt · sitemap.xml · llms.txt · llms-full.txt · agent.txt · .well-known/security.txt · *.md mirrors"]
+    MW["Vercel: middleware.js Accept text/markdown → .md copy · vercel.json headers + /privacy rewrites"]
   end
 
   subgraph RUNTIME["Browser runtime"]
@@ -54,7 +55,7 @@ flowchart TD
       Q["tap < 6 px outside links → .is-happy CSS hop · reduced motion static"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
-      C1["install: precache 17 shell files (incl resume.pdf + privacy), stamp x-sw-stored, skipWaiting"]
+      C1["install: precache 18 shell files (incl resume.pdf, privacy + contact photo), stamp x-sw-stored, skipWaiting"]
       C2["fetch: cache-first while < 48 h · expired → network refresh"]
       C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
     end
@@ -75,9 +76,10 @@ flowchart TD
     SEO1["JSON-LD ProfilePage + Person + ItemList · SoftwareSourceCode per project"]
     SEO2["Canonical + OG + author + robots meta"]
     SEO3["robots.txt open to AI crawlers · sitemap.xml 6 URLs"]
-    SEO4["llms.txt compact · llms-full.txt full site text"]
+    SEO4["llms.txt compact · llms-full.txt full site text · agent.txt root entry"]
     SEO5["Markdown content negotiation: link rel alternate + Vercel middleware → .md copies"]
     SEO6["PrivacyPolicy JSON-LD + footer privacy link on every page"]
+    SEO7["Explicit paid internship status line on site, JSON-LD, llms files and agent.txt"]
   end
 
   subgraph SEC["Security and quality gates"]
@@ -108,7 +110,7 @@ flowchart TD
 ## The flows in words
 
 ### 1. Visitor request flow
-1. The browser requests `https://gunjan00001.github.io/` (GitHub Pages user site, HTTPS + HSTS);
+1. The browser requests `https://gunjan-portfolio-zeta.vercel.app/` (Vercel static host, HTTPS + HSTS);
    `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` are at the host root.
 2. HTML, CSS, JS, the two WebP hero images, resume.pdf and five woff2 fonts come from the same origin. Nothing
    else is fetched — no CDN, no analytics, no API.
@@ -179,8 +181,9 @@ flowchart TD
 Crawlers and AI agents hit `robots.txt` (all allowed, explicit AI bot entries) and `sitemap.xml`,
 then read the HTML (real text, JSON-LD `ProfilePage` + `Person` + `ItemList` on the home page,
 `SoftwareSourceCode` on each project page, `PrivacyPolicy` on `/privacy/`). LLM agents can skip the
-HTML and read `llms.txt` for a compact index or `llms-full.txt` for the entire profile and every
-project write-up. Each page also declares `<link rel="alternate" type="text/markdown">`; on Vercel,
+HTML and read `agent.txt` for the root entry point, `llms.txt` for a compact index or
+`llms-full.txt` for the entire profile and every project write-up; every URL in these files points
+at the live Vercel host `https://gunjan-portfolio-zeta.vercel.app`. Each page also declares `<link rel="alternate" type="text/markdown">`; on Vercel,
 `middleware.js` serves the matching `.md` copy when the request sends `Accept: text/markdown`
 (`vercel.json` sets `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept` and `noindex`).
 All of these stay in sync with visible copy by rule (`AGENTS.md` rule 14).
@@ -189,13 +192,13 @@ All of these stay in sync with visible copy by rule (`AGENTS.md` rule 14).
 Edit → append `logs.md` → sync docs/llms/JSON-LD → bump the `?v=X.Y.Z` query on `style.css` and
 `main.js` links → run checks (`node --check main.js`, JSON-LD parse, dash scan, secret + sink
 scan, overflow audit, live checks) → commit → tag `major.minor.bugs` → push `main` and the tag →
-GitHub Pages builds → verify the live site returns 200 with the new assets.
+Vercel deploys main → verify the live site returns 200 with the new assets and follow links from `llms.txt` and `agent.txt`.
 
 ### 9. Cache limiter flow (sw.js, 48 hours)
 1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
    (`../sw.js` from project and privacy pages), with `updateViaCache: 'none'` and an immediate
    `registration.update()`.
-2. `install` fetches the 17 precache entries (home, index.html, resume.pdf, privacy/index.html, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
+2. `install` fetches the 18 precache entries (home, index.html, resume.pdf, privacy/index.html, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, gunjan-drone.webp, 5 fonts)
    with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
    `activate` deletes old `portfolio-*` caches and claims clients.
 3. Each same-origin GET navigation or static asset is served **cache-first** while its

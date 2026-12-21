@@ -2,6 +2,16 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-21 — v1.22.0: Vercel host everywhere, agent.txt, explicit status, contact photo, counter fix
+
+* **Host decision:** the live site is `https://gunjan-portfolio-zeta.vercel.app/` (Vercel deploy of `Gunjan00001/portfolio_01`); the old `https://gunjan00001.github.io` host returns "There isn't a GitHub Pages site here." Replaced the host across every public page, JSON-LD, canonical/OG URL, Markdown mirror, sitemap, robots, security.txt, llms files and privacy text. Historical `logs.md`, `DECISIONS.md` and old audit addenda left unchanged (append only). The privacy hosting section now names Vercel and links `https://vercel.com/legal/privacy-notice` instead of GitHub.
+* **agent.txt:** added at repo root so Vercel serves it at `/agent.txt`; plain text with status, contact, preferred files, selected work and privacy, all on the Vercel host. Listed in README/AGENTS/SECURITY/ARCH/FLOW/llms files.
+* **Explicit status:** replaced "open to product-driven work" with `seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now` in the hero, Contact section, footer, OG/JSON-LD, `Person.seeks`, llms files, agent.txt and README. This wording is the owner's requested matchable status.
+* **Contact photo:** owner supplied the 800x800 drone photo; stored as `assets/gunjan-drone.webp` (quality 76, 110,932 bytes) and placed in the Contact section beside the heading and links using a two column `.contact-grid`, stacking below the copy under 900px. Added to SW precache (18 entries). Caption and alt are plain and dash free. The photo is also in `llms-full`? No; it is a visual asset, alt text and caption carry meaning.
+* **Counter cold load:** root cause was `initCounters()` setting every `.count` to `00` at boot while the count-up only ran on IntersectionObserver; cold loads/full-page readers never fired the observer and saw `00`. Fix: put final values `04`, `15`, `03` in HTML and only set `00` inside the observer callback when the tween actually starts; reduced motion and no-IO readers keep final values. Removed the `00` from HTML so no-JS and screenshot agents see real numbers.
+* **Why hire me + SceneDiff:** owner feedback said the Why reader does not know WER and "habits, not badges" says nothing, and SceneDiff's 0.0000 needs its tabletop reason in the same breath. Card 01 now gives the plain translation using verified ASR numbers (593M parameter model to 2 bit weights, 2.58% WER in 1.13 GB, runs off a laptop); card 02 pairs the zero with the small tabletop scene reason; card 04 uses a plain sentence about what he will do for a team. Every 0.0000 mention on site/llms/markdown now includes the reason in the same sentence.
+* **Release:** minor bump 1.22.0 (new agent.txt, photo asset, content and bug fixes). Tag and push main.
+
 ## 2026-12-21 — v1.21.0: privacy page, Markdown negotiation, resume numbers and C++ reconciled
 
 * **Agent scan follow-up:** external is-agentic scan (74/100) and blind recruiter scan (9/10) flagged a missing `/privacy` page, no Markdown content negotiation on the Vercel copy, resume WER numbers absent from the visible pages, and `C++` missing from RootsSecure despite the resume. Fixed all four in the repo; brand discoverability is indexing time only.

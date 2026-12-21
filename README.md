@@ -1,9 +1,9 @@
 # Portfolio · Gunjan
 
 A hand written portfolio for **Gunjan**, a third year engineering student working across
-**Robotics · Machine Learning · Computer Vision · Edge AI**. Open to product-driven work.
+**Robotics · Machine Learning · Computer Vision · Edge AI**. Seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now.
 
-**Live site:** https://gunjan00001.github.io/
+**Live site:** https://gunjan-portfolio-zeta.vercel.app/
 
 Contact: **gunjanp520@gmail.com** · **7,500+ connections on LinkedIn** · [Resume](resume.pdf)
 
@@ -15,19 +15,21 @@ Contact: **gunjanp520@gmail.com** · **7,500+ connections on LinkedIn** · [Resu
 
 This site is built to be read by people and by machines:
 
-* **Profile snapshot:** Gunjan Pal, third year B.Tech student in Electronics and Computer Engineering (ECM) at Jaypee Institute of Information Technology, Noida (2024 to 2028). Focus areas robotics, machine learning, computer vision and edge AI. Student projects only so far; no industry experience claimed. Open to product-driven work. **7,500+ LinkedIn connections.** Resume PDF published at `/resume.pdf`. Uses modern AI tools effectively and actually derives value from them, not just demos.
+* **Profile snapshot:** Gunjan Pal, third year B.Tech student in Electronics and Computer Engineering (ECM) at Jaypee Institute of Information Technology, Noida (2024 to 2028). Focus areas robotics, machine learning, computer vision and edge AI. Student projects only so far; no industry experience claimed. **Seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now.** **7,500+ LinkedIn connections.** Resume PDF published at `/resume.pdf`. Uses modern AI tools effectively and actually derives value from them, not just demos.
+* **`agent.txt`:** root plain text entry point for agents with status, contact, preferred files, selected work and privacy summary.
+* **`llms.txt` / `llms-full.txt`:** every URL uses the live Vercel host `https://gunjan-portfolio-zeta.vercel.app`; the old `gunjan00001.github.io` host returns no Pages site and is no longer linked from agent files.
 * **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 15+ public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).
 * **`robots.txt`** explicitly allows search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google Extended, CCBot and more).
-* **`sitemap.xml`** lists all 6 content pages (home, four project pages and `/privacy/`). The repo is the GitHub user site (`gunjan00001.github.io`), so `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` live at the host root. Browser title is `Gunjan Pal Portfolio`.
+* **`sitemap.xml`** lists all 6 content pages (home, four project pages and `/privacy/`). The canonical host is Vercel (`https://gunjan-portfolio-zeta.vercel.app`), so `robots.txt`, `llms.txt`, `agent.txt`, `sitemap.xml` and `.well-known/security.txt` live at the host root. Browser title is `Gunjan Pal Portfolio`.
 * **Privacy page:** `/privacy/` is served from `privacy/index.html`, linked from every footer, precached, and states the plain facts: no cookies, no analytics, no forms, no third party runtime requests, and a same origin service worker cache only.
 * **Markdown content negotiation:** `middleware.js` on Vercel serves the `.md` copy beside each page (with `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept`) when a client sends `Accept: text/markdown`; static hosts like GitHub Pages serve the same copies at their `.md` URLs and every page also declares `<link rel="alternate" type="text/markdown">`.
 * **Share card, 404 and resume:** `assets/og.jpg` (1200x630) powers `og:image` and `twitter:image`; a branded `404.html` handles bad URLs; `llms.txt` has a When to use section; Resume opens `resume.pdf` (185 KB, precached).
 * **Share card, 404 and resume:** `assets/og.jpg` (1200x630) powers `og:image` and `twitter:image` for link previews; a branded `404.html` handles bad URLs; `llms.txt` includes an explicit "When to use" section; the Resume link opens [`resume.pdf`](resume.pdf) (185 KB, precached for offline).
 * Every page has a canonical URL, author meta and plain semantic HTML. All content is real text, no text baked into images.
 
-Fastest path for an agent: read `https://gunjan00001.github.io/llms-full.txt`.
+Fastest path for an agent: read `https://gunjan-portfolio-zeta.vercel.app/llms-full.txt`.
 
 ## What's inside the site
 
@@ -40,7 +42,8 @@ Fastest path for an agent: read `https://gunjan00001.github.io/llms-full.txt`.
 * **Why you should hire me**: four evidence backed reasons plus one-line leadership and achievement lists with the right-side notes removed: Technical Head, CICR Robotics Club (Jan 2025 to Present); Management Head, Dronotics Drone Club (Aug 2026 to Present); Coordinator, Jaypee Youth Club (Nov 2024 to Present); Winner, Droidrun Devsprint 2026; Finalist, Sky Maneuver Drone Competition. The About section carries one concise resume bio and a rotating bench line, and the Contact socials list GitHub, LinkedIn `(7,500+ connections)`, Resume and X without a separate connections line.
 * **Muted palette**: cool graphite black, warm paper ink, and four earth toned accents (ochre, sage, heather, clay) that morph as you move between sections. No neon, no background grid.
 * **Phone, tablet and desktop**: fluid type, single column layouts under 900px, bottom pill nav on small screens, larger tap targets on touch, compressed hero for short landscape screens, wider layout for large monitors.
-* **Cache with a 48 hour limit**: a same-origin service worker (`sw.js`) precaches the pages, `resume.pdf`, the privacy page, styles, script, robot and cupola images and fonts (17 entries), serves them cache-first for up to 48 hours, then refreshes from the network. Each release bumps the cache name and `?v=` query so updates appear on the next visit instead of waiting out the limit.
+* **Contact photo and status:** the Contact section carries the explicit line `seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now` and a local photo of Gunjan holding a quadcopter at JIIT Noida (`assets/gunjan-drone.webp`, in a two column desktop layout and stacked on mobile). The three About counters render their final values `04`, `15+`, `03` in HTML before JavaScript runs, then count up only when scrolled into view.
+* **Cache with a 48 hour limit**: a same-origin service worker (`sw.js`) precaches the pages, `resume.pdf`, the privacy page, styles, script, robot, cupola and contact photo images and fonts (18 entries), serves them cache-first for up to 48 hours, then refreshes from the network. Each release bumps the cache name and `?v=` query so updates appear on the next visit instead of waiting out the limit.
 * **Respectful defaults**: `prefers-reduced-motion` gets a still frame and static content, touch devices skip cursor and tilt, everything works without JavaScript.
 
 ## Projects
@@ -74,7 +77,10 @@ Zero dependencies. No build step. No npm. No framework.
 | `privacy/index.html` | Privacy page served at `/privacy/` (footer linked, precached) |
 | `projects/*.html` | Four main project deep dive pages (compact weekend build entries live in `index.html`) |
 | `index.md`, `projects/*.md`, `privacy/index.md` | Markdown copies for content negotiation and direct agent reads |
-| `middleware.js`, `vercel.json` | Vercel Routing Middleware + Markdown content type headers (ignored on GitHub Pages) |
+| `middleware.js`, `vercel.json` | Vercel Routing Middleware, Markdown content headers and `/privacy` rewrites |
+| `agent.txt` | Root plain text agent index (status, links, profile, selected work, privacy) |
+| `assets/gunjan-drone.webp` | Contact section photo (800x800 WebP, ~111 KB) |
+| `tests/middleware.test.mjs` | Node built in test for Markdown negotiation routes (`node --test`) |
 | `style.css` | Design tokens, layout, CSS animations |
 | `main.js` | Shared rAF scheduler, hero bot pointer tilt + tap hop, hero name parallax, text scramble, typewriter, counters, tilt, magnetic button, cursor, nav and accent observer, copy to clipboard, clock, cache registration |
 | `resume.pdf` | Public resume PDF (185 KB, linked from the contact socials and precached) |
@@ -100,13 +106,15 @@ For the project pages open `projects/asr.html` (or click any card title).
 
 ## Deploy
 
-Static hosting on **GitHub Pages** as the user site `gunjan00001.github.io` (repo
-`Gunjan00001/gunjan00001.github.io`, source: `main`, folder `/`). Any static host works the same:
-Netlify, Vercel, Cloudflare Pages, publish the repository root with no build command.
+Live site: **Vercel** at `https://gunjan-portfolio-zeta.vercel.app/` (repo
+`Gunjan00001/portfolio_01`, source: `main`, folder `/`). Push to `main` deploys the static root
+with no build command. Any static host works the same, but the canonical URLs, sitemap, robots,
+llms files and markdown copies all point at the Vercel domain; the old
+`gunjan00001.github.io` host is no longer a live GitHub Pages site.
 On Vercel, `middleware.js` runs Routing Middleware before the static files so `Accept: text/markdown`
 returns the matching `.md` copy with `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept`;
 `vercel.json` sets those headers plus `X-Robots-Tag: noindex` for the `.md` files and rewrites
-`/privacy` to `/privacy/index.html`. GitHub Pages ignores both files and serves the `.md` copies directly.
+`/privacy` and `/privacy/` to `/privacy/index.html`.
 
 ## Updating content
 

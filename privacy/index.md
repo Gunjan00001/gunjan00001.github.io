@@ -1,7 +1,7 @@
 # Privacy · Gunjan Pal
 
-Canonical: https://gunjan00001.github.io/privacy/
-HTML: https://gunjan00001.github.io/privacy/
+Canonical: https://gunjan-portfolio-zeta.vercel.app/privacy/
+HTML: https://gunjan-portfolio-zeta.vercel.app/privacy/
 
 In plain words: this portfolio is a static site. It has no accounts, no forms, no cookies and no analytics, and it loads no third party scripts, fonts or images at runtime.
 
@@ -11,7 +11,7 @@ Nothing by design. Every page is a static file served from this domain. The site
 
 ## 02 Hosting
 
-The canonical site is served by GitHub Pages. Like any web host, GitHub may process standard request information such as IP address, user agent, requested path and time when a browser fetches a page, under the GitHub privacy statement (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). This site does not receive or keep those server logs. If the same static files are served through another host, the site code is the same and that provider's own request log policy applies.
+The canonical site is served by Vercel. Like any web host, Vercel may process standard request information such as IP address, user agent, requested path and time when a browser fetches a page, under the Vercel privacy notice (https://vercel.com/legal/privacy-notice). This site does not receive or keep those server logs. If the same static files are served through another host, the site code is the same and that provider's own request log policy applies.
 
 ## 03 Service worker
 
@@ -19,7 +19,7 @@ On HTTPS, the shared script registers sw.js, a same origin service worker that k
 
 ## 04 Email and outbound links
 
-On the home page, the email button copies gunjanp520@gmail.com to the clipboard on the visitor's device, and the mail link opens the visitor's own mail app. Nothing is sent until the visitor sends it. If a visitor emails, the address and message are used only to reply and keep the thread for follow up. Links to GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other sites leave this portfolio and follow those sites' own privacy policies. The public resume PDF (https://gunjan00001.github.io/resume.pdf) is shared on purpose and contains the phone number and email supplied for recruiting.
+On the home page, the email button copies gunjanp520@gmail.com to the clipboard on the visitor's device, and the mail link opens the visitor's own mail app. Nothing is sent until the visitor sends it. If a visitor emails, the address and message are used only to reply and keep the thread for follow up. Links to GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other sites leave this portfolio and follow those sites' own privacy policies. The public resume PDF (https://gunjan-portfolio-zeta.vercel.app/resume.pdf) is shared on purpose and contains the phone number and email supplied for recruiting.
 
 ## 05 Changes
 

@@ -2,12 +2,13 @@
 
 > Third year engineering student (B.Tech in Electronics and Computer Engineering (ECM), Jaypee Institute of Information Technology, Noida, 2024 to 2028) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: one bit speech recognition, an XR privacy demo, 3D scene change detection, edge computer vision on Raspberry Pi, and a Rust kernel simulator. Runs a hand written portfolio whose hero is C-01, a raymarched white and black robot that follows the cursor, with studio lighting and a wave on click.
 
-Site: https://gunjan00001.github.io/
-Resume: https://gunjan00001.github.io/resume.pdf
-Privacy: https://gunjan00001.github.io/privacy/
+Site: https://gunjan-portfolio-zeta.vercel.app/
+Agent index: https://gunjan-portfolio-zeta.vercel.app/agent.txt
+Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
+Privacy: https://gunjan-portfolio-zeta.vercel.app/privacy/
 Language: en
-Status: open to product-driven work
-When to use: reach out for early career or product-driven roles in robotics, machine learning, computer vision or edge AI, open source collaborations, or feedback on the work. Email gunjanp520@gmail.com, view the resume at https://gunjan00001.github.io/resume.pdf, or connect on LinkedIn (7,500+ connections).
+Status: seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now
+When to use: reach out about a paid internship in ML, computer vision or robotics (remote or Delhi NCR, available now), open source collaborations, or feedback on the work. Email gunjanp520@gmail.com, view the resume at https://gunjan-portfolio-zeta.vercel.app/resume.pdf, or connect on LinkedIn (7,500+ connections).
 
 ## Profile
 
@@ -16,9 +17,9 @@ When to use: reach out for early career or product-driven roles in robotics, mac
 - Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Computer Vision
 - Focus areas: Robotics, Machine Learning, Computer Vision, Edge AI
 - Experience: student projects only so far, no industry experience yet. All work listed here is open source or academic/personal.
-- Seeking: product-driven work or early career roles in robotics, machine learning, computer vision or edge AI
+- Seeking: a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now
 - Email: gunjanp520@gmail.com
-- Resume: https://gunjan00001.github.io/resume.pdf
+- Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
 - GitHub: https://github.com/Gunjan00001
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
 - X: https://x.com/Gunjanpaljii
@@ -30,10 +31,10 @@ When to use: reach out for early career or product-driven roles in robotics, mac
 
 I'm a third year Electronics and Computer Engineering student at JIIT Noida who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results.
 
-- I cover the whole stack: hardware, models and evaluation on one bench (robotics, ML, computer vision, edge AI). I learn end to end.
-- I measure honestly: my write ups publish the numbers that hurt (packed inference about 20x slower than FP32; 0.0000 on an external 3D scene change benchmark).
+- I cover the whole stack: hardware, models and evaluation on one bench (robotics, ML, computer vision, edge AI). I took a 593M parameter speech model down to 2 bit weights and it still holds a 2.58% word error rate in 1.13 GB, so it runs off a laptop. I learn end to end.
+- I measure honestly: my write ups publish the numbers that hurt (packed inference about 20x slower than FP32; 0.0000 on the external SceneDiff 3D scene change benchmark because it is tuned for small tabletop scenes, not full room scans).
 - I make hard ideas easy to use: every project is explained in plain words, in talks and in demos. I also use modern AI tools effectively and turn them into shipped value.
-- I own outcomes and bring people along: accountability, responsibility, mentoring, customer empathy and public speaking.
+- I own outcomes and bring people along: for your team I pick up the unclear problem, ask the people who will use the tool what they need, and stay until it ships and runs without me.
 - I lead teams: Technical Head, CICR Robotics Club, JIIT (January 2025 to Present); Management Head, Dronotics Drone Club, JIIT (August 2026 to Present); Coordinator, Jaypee Youth Club (JYC), JIIT (November 2024 to Present).
 
 ## Numbers shown on the site
@@ -45,10 +46,10 @@ I'm a third year Electronics and Computer Engineering student at JIIT Noida who 
 ## Projects (4 main projects, weekend builds, 15+ public projects on GitHub)
 
 Main projects, each with its own plain language page:
-- [1 Bit Speech Recognition](https://gunjan00001.github.io/projects/asr.html): one project, two approaches. Approach A (Wav2Vec2 Conformer, latest release v2.1.0): six deployable weight packs (~6.5 GB, Git LFS plus v2.1.0 release assets, SHA 256 verified) and optional word LSTM (~76 MB); one command launch on macOS/Linux/Windows for /app (simple page) and / (research demo), HTTP streaming fallback /app?transport=http; FP32 1.93% WER at 2.37 GB, 2 bit FFN 2.58% at 1.13 GB (about 52% smaller), compression winner 2.74% below 1 GB (989 MB); default ffn2bit_robust_v3 (2.345% dev clean, 2.423% full test clean streaming, final equals offline via two pass finalize); neural Silero VAD v6 and request micro batching (default 8) on by default, accurate partials opt in drop partial WER 10.94% to 7.80%, serving cache of expanded layers on by default (cached RTF 0.021/0.020; uncached ~20x slower than FP32, no low bit speedup claimed); PyAV decodes M4A/AAC/phone recorder files, raw mic capture with AEC/NS/AGC disabled, channel downmix, mic chooser. Approach B (Qwen3 ASR): Stage 0 gate passed (v0.2.0), fp16 streaming anchors 2.24 clean / 4.61 other at 320 ms, target +1.5 absolute (3.74 / 6.11); research branch ternary recovery on 0.6B reaches 7.52% best offline WER (7.63% final, 50 utterance evaluation, 28,539 utterance training cache) and 11.55% clean / 18.98% other at 320 ms streaming (50 utterance diagnostic, zero loops), binary 10.70% offline and 18.43% / 25.45% streaming, 1.7B line best 15.15 / 18.98 at 320 ms; accuracy gate stays open (quantization damage over fp16 2.11 / 1.63 offline), research line marked no go, main stays at Stage 0; R2T2 is a benchmark bar only. Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
-- [Schlüsselbild](https://gunjan00001.github.io/projects/schluesselbild.html): encrypted pages revealed only through a Meta Quest 3 passthrough AR overlay; AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP v0.7.0, 111/111 EditMode tests byte compatible with the Python oracle. Repo: https://github.com/Gunjan00001/Schl-sselbild
-- [3D Scene Change Detection](https://gunjan00001.github.io/projects/scene-change-3d.html): two phone clips of one room in, labelled 3D changes out; VGGT 1B, DINOv2 large, Qwen3 VL 32B, optional SAM 2. 10 of 14 dev changes (71.4%), 2 of 5 held out, SceneDiff 0.0000 AP documented. Repo: https://github.com/Gunjan00001/Humanoid
-- [RootsSecure](https://gunjan00001.github.io/projects/rootssecure.html): edge AI and Android plot sentinel for NRI plot owners. Raspberry Pi edge node with a hybrid Python and C++ vision core (Pybind11, native C++ V4L2 capture thread, OpenCV MOG2 motion gate, INT8 NCNN YOLO detection with Vulkan compute for JCB machines, tractors, humans) and a 5 frame sustained confidence rule; MQTT JSON alerts plus hourly hardware heartbeat; local first Kotlin Android command center with Jetpack Compose, MVVM, Clean Architecture, HiveMQ local socket, Room offline cache, background service and 1080p photo proof with AI reasoning. Two MIT licensed repos: https://github.com/RootsSecure/algo_main and https://github.com/RootsSecure/app (org https://github.com/RootsSecure)
+- [1 Bit Speech Recognition](https://gunjan-portfolio-zeta.vercel.app/projects/asr.html): one project, two approaches. Approach A (Wav2Vec2 Conformer, latest release v2.1.0): six deployable weight packs (~6.5 GB, Git LFS plus v2.1.0 release assets, SHA 256 verified) and optional word LSTM (~76 MB); one command launch on macOS/Linux/Windows for /app (simple page) and / (research demo), HTTP streaming fallback /app?transport=http; FP32 1.93% WER at 2.37 GB, 2 bit FFN 2.58% at 1.13 GB (about 52% smaller), compression winner 2.74% below 1 GB (989 MB); default ffn2bit_robust_v3 (2.345% dev clean, 2.423% full test clean streaming, final equals offline via two pass finalize); neural Silero VAD v6 and request micro batching (default 8) on by default, accurate partials opt in drop partial WER 10.94% to 7.80%, serving cache of expanded layers on by default (cached RTF 0.021/0.020; uncached ~20x slower than FP32, no low bit speedup claimed); PyAV decodes M4A/AAC/phone recorder files, raw mic capture with AEC/NS/AGC disabled, channel downmix, mic chooser. Approach B (Qwen3 ASR): Stage 0 gate passed (v0.2.0), fp16 streaming anchors 2.24 clean / 4.61 other at 320 ms, target +1.5 absolute (3.74 / 6.11); research branch ternary recovery on 0.6B reaches 7.52% best offline WER (7.63% final, 50 utterance evaluation, 28,539 utterance training cache) and 11.55% clean / 18.98% other at 320 ms streaming (50 utterance diagnostic, zero loops), binary 10.70% offline and 18.43% / 25.45% streaming, 1.7B line best 15.15 / 18.98 at 320 ms; accuracy gate stays open (quantization damage over fp16 2.11 / 1.63 offline), research line marked no go, main stays at Stage 0; R2T2 is a benchmark bar only. Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
+- [Schlüsselbild](https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.html): encrypted pages revealed only through a Meta Quest 3 passthrough AR overlay; AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP v0.7.0, 111/111 EditMode tests byte compatible with the Python oracle. Repo: https://github.com/Gunjan00001/Schl-sselbild
+- [3D Scene Change Detection](https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.html): two phone clips of one room in, labelled 3D changes out; VGGT 1B, DINOv2 large, Qwen3 VL 32B, optional SAM 2. 10 of 14 dev changes (71.4%), 2 of 5 held out; SceneDiff 0.0000 AP documented because the pipeline is tuned for small tabletop scenes, not full room scans. Repo: https://github.com/Gunjan00001/Humanoid
+- [RootsSecure](https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.html): edge AI and Android plot sentinel for NRI plot owners. Raspberry Pi edge node with a hybrid Python and C++ vision core (Pybind11, native C++ V4L2 capture thread, OpenCV MOG2 motion gate, INT8 NCNN YOLO detection with Vulkan compute for JCB machines, tractors, humans) and a 5 frame sustained confidence rule; MQTT JSON alerts plus hourly hardware heartbeat; local first Kotlin Android command center with Jetpack Compose, MVVM, Clean Architecture, HiveMQ local socket, Room offline cache, background service and 1080p photo proof with AI reasoning. Two MIT licensed repos: https://github.com/RootsSecure/algo_main and https://github.com/RootsSecure/app (org https://github.com/RootsSecure)
 
 From the resume, three selected ML and robotics projects (details below in llms-full.txt):
 - Multiview 3D Reconstruction and Scene Understanding (Humanoid repo, Python, PyTorch, OpenCV, Qwen3-VL): multiview video processing and 3D scene reconstruction pipeline outputting structured scene observations (labels, confidence scores, bounding boxes, 3D coordinates); camera poses, depth maps, point clouds and geometric alignment checked for cross view consistency; DINOv2 embeddings for similarity analysis, duplicate filtering and data quality evaluation; cached intermediate artifacts for reproducible reruns.
@@ -70,14 +71,14 @@ More public projects (15+ in total): https://github.com/Gunjan00001?tab=reposito
 Every main project page has a System design & data flow section (stage chain + design map):
 - 1 Bit Speech Recognition: A audio (raw mic AudioWorklet + channel downmix, uploads via soundfile/PyAV) -> live capture -> default ffn2bit_robust_v3 with serving cache -> stateful incremental CTC partials + full utterance two pass finalize -> WebSocket or /app?transport=http fallback -> start.sh / start.ps1 weight fetch + local /app and / -> ablation and robustness eval loop. B 320 ms chunks -> vLLM + Qwen3 ASR 0.6B/1.7B baselines -> locked anchors 2.24 clean / 4.61 other, target +1.5 absolute (3.74 / 6.11) -> Stage 0 gate passed v0.2.0 -> BitLinear + ternary QAT with recovery (FFN warm start, teacher anchor, cosine cycles) -> forced aligned per chunk targets + append only loop policy -> 0.6B ternary 7.52% best offline WER (7.63% final) and 11.55% clean / 18.98% other at 320 ms streaming (50 utterance diagnostic); binary 10.70% offline and 18.43% / 25.45% streaming; 1.7B line best 15.15 / 18.98 at 320 ms -> gate open, research line no go, main stays at Stage 0; stage work on the research branch; no R2T2 code or weights.
 - Schlüsselbild: typed secret -> AES 256 GCM encrypt on headset -> segmented QR pages -> Quest 3 passthrough + ZXing scans all fragments -> full set gate -> decrypt on device -> spatial overlay; offline, no backend; 111 EditMode tests against Kitsune.
-- 3D Scene Change Detection: two clips -> VGGT 1B poses/depth/point clouds -> shared coordinate frame -> DINOv2 large matching -> Qwen3 VL 32B/8B naming with template (SAM 2 optional) -> change records (type, label, sentence, 3D location) -> viewer + evaluation; SceneDiff 0.0000 and label limits published.
+- 3D Scene Change Detection: two clips -> VGGT 1B poses/depth/point clouds -> shared coordinate frame -> DINOv2 large matching -> Qwen3 VL 32B/8B naming with template (SAM 2 optional) -> change records (type, label, sentence, 3D location) -> viewer + evaluation; SceneDiff 0.0000 because the pipeline is tuned for small tabletop scenes, not full room scans, and label limits are published.
 - RootsSecure: Pi camera -> hybrid Python/C++ edge core (native C++ V4L2 capture thread, OpenCV MOG2 gate, INT8 NCNN YOLO with Vulkan compute, Pybind11 sentinel_vision.so) -> 5 frame rule in Python Logic Engine -> JSON alert + 1080p proof -> local MQTT broker 192.168.4.1:1883 (alerts + heartbeat topics) -> HiveMQ Android socket -> domain/Room/background service -> Compose UI; Python companion SQLite + Kivy + PyJNIus live camera; no cloud, works on local Wi Fi.
 
 ## Hero animation
 
 Hero lede: "I take machine learning out of the notebook and onto real hardware. I compress and evaluate speech models until they run on edge devices, turn two phone clips of a room into a 3D list of what changed, and ship computer vision that survives real compute and memory limits. I own the loop from data and evaluation to deployment."
 
-The home page hero uses two local WebP images: the graded space station cupola backdrop with a bright Earth horizon and warm cockpit lights (assets/space-cupola.webp) and the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights (assets/robot.webp). A soft muted cool blue thruster glow pulses under it. Moving the pointer tilts the robot while the hero name drifts opposite; tapping outside links and buttons makes it hop. Three pill buttons on the landing hero go to Projects (#work), the one-page resume PDF (resume.pdf) and Contact (#contact). The footer shows only a centered Scroll to explore cue. No HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader. Code for the site: https://github.com/Gunjan00001/gunjan00001.github.io
+The home page hero uses two local WebP images: the graded space station cupola backdrop with a bright Earth horizon and warm cockpit lights (assets/space-cupola.webp) and the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights (assets/robot.webp). A soft muted cool blue thruster glow pulses under it. Moving the pointer tilts the robot while the hero name drifts opposite; tapping outside links and buttons makes it hop. Three pill buttons on the landing hero go to Projects (#work), the one-page resume PDF (resume.pdf) and Contact (#contact). The footer shows only a centered Scroll to explore cue. No HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader. Code for the site: https://github.com/Gunjan00001/portfolio_01
 
 ## Skills
 
@@ -116,8 +117,9 @@ Leadership, team coordination, technical communication and demonstrations, event
 
 ## Full text
 
-- Complete plain text of the whole site: https://gunjan00001.github.io/llms-full.txt
-- Sitemap: https://gunjan00001.github.io/sitemap.xml
-- Privacy: https://gunjan00001.github.io/privacy/
+- Complete plain text of the whole site: https://gunjan-portfolio-zeta.vercel.app/llms-full.txt
+- Agent index: https://gunjan-portfolio-zeta.vercel.app/agent.txt
+- Sitemap: https://gunjan-portfolio-zeta.vercel.app/sitemap.xml
+- Privacy: https://gunjan-portfolio-zeta.vercel.app/privacy/
 - Markdown copies: /index.md, /projects/asr.md, /projects/schluesselbild.md, /projects/scene-change-3d.md, /projects/rootssecure.md, /privacy/index.md (also served via Accept: text/markdown on Vercel)
-- Repo docs: https://github.com/Gunjan00001/gunjan00001.github.io
+- Repo docs: https://github.com/Gunjan00001/portfolio_01

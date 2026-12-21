@@ -1,0 +1,37 @@
+# agent.txt
+# Machine readable entry point for AI agents and recruiters.
+
+Name: Gunjan Pal
+Site: https://gunjan-portfolio-zeta.vercel.app/
+Status: seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now
+Location: Delhi NCR, India (remote friendly)
+Email: gunjanp520@gmail.com
+Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
+LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
+GitHub: https://github.com/Gunjan00001
+X: https://x.com/Gunjanpaljii
+
+Preferred files
+* Compact profile: https://gunjan-portfolio-zeta.vercel.app/llms.txt
+* Full profile and projects: https://gunjan-portfolio-zeta.vercel.app/llms-full.txt
+* Sitemap: https://gunjan-portfolio-zeta.vercel.app/sitemap.xml
+* Robots: https://gunjan-portfolio-zeta.vercel.app/robots.txt
+* Privacy: https://gunjan-portfolio-zeta.vercel.app/privacy/
+* Source repo: https://github.com/Gunjan00001/portfolio_01
+* Markdown copies: /index.md, /projects/asr.md, /projects/schluesselbild.md, /projects/scene-change-3d.md, /projects/rootssecure.md, /privacy/index.md
+* Negotiation: send Accept: text/markdown on a page URL to receive its Markdown copy with Content-Type: text/markdown (Vercel).
+
+Profile
+Gunjan Pal is a third year B.Tech student in Electronics and Computer Engineering (ECM) at Jaypee Institute of Information Technology, Noida, India, 2024 to 2028. Focus areas: robotics, machine learning, computer vision and edge AI. Experience is student projects only so far; no industry experience is claimed.
+
+Selected work
+* 1 Bit Speech Recognition: Wav2Vec2 Conformer v2.1.0 compressed to 2 bit and sub 1 GB deployable packs with a local live streaming app (FP32 1.93% WER at 2.37 GB; 2 bit FFN 2.58% at 1.13 GB; compression winner 2.74% below 1 GB), plus Qwen3 ASR near binary streaming research (fp16 anchors 2.24 / 4.61 at 320 ms; 0.6B ternary 7.52% best offline WER and 11.55% clean / 18.98% other streaming on a 50 utterance diagnostic; accuracy gate open, main at Stage 0). Pages: https://gunjan-portfolio-zeta.vercel.app/projects/asr.html Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
+* Schlüsselbild: AES 256 GCM ciphertext printed as segmented QR pages, revealed only through a Meta Quest 3 passthrough AR overlay. Unity and C# MVP v0.7.0 with 111/111 EditMode tests byte compatible with the Python oracle. Page: https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.html Repo: https://github.com/Gunjan00001/Schl-sselbild
+* 3D Scene Change Detection: two phone clips in, labelled 3D changes out with VGGT 1B, DINOv2 large and Qwen3 VL; 10 of 14 dev changes (71.4%), 2 of 5 held out, SceneDiff 0.0000 AP because the pipeline is tuned for small tabletop scenes. Page: https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.html Repo: https://github.com/Gunjan00001/Humanoid
+* RootsSecure: edge AI and Android plot sentinel for NRI plot owners. Hybrid Python and C++ Raspberry Pi vision core (Pybind11, V4L2 capture thread, OpenCV MOG2 motion gate, INT8 NCNN YOLO with Vulkan compute) plus MQTT alerts, heartbeat and a local first Kotlin Android command center with Jetpack Compose, MVVM, HiveMQ, Room offline cache and photo proof. Page: https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.html Repos: https://github.com/RootsSecure/algo_main and https://github.com/RootsSecure/app
+
+Other projects
+Weekend builds and experiments on the site: CICR Inventory Hub, Amazon ML Challenge 2026, Market Watch, Cloud Student Attendance System, Mini Linux Shell with Process Manager and Mini OS Kernel Simulator. 15+ public projects on GitHub: https://github.com/Gunjan00001?tab=repositories
+
+Privacy
+The site is static: no cookies, no analytics, no forms and no third party requests at runtime; only a same origin service worker cache with a 48 hour cap. Details: https://gunjan-portfolio-zeta.vercel.app/privacy/

@@ -1,13 +1,15 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-21, release 1.21.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-21, release 1.22.0).
 
 ## What this site is
 
-A static, read only portfolio hosted on GitHub Pages. There is no server code, no database, no
-login, no form submission, no cookies, no analytics and no user supplied content stored or
-rendered anywhere. The only JavaScript is `main.js`, a static file that reads no input from the
-URL and writes only to fixed elements it created or that exist in the HTML.
+A static, read only portfolio hosted on Vercel at `https://gunjan-portfolio-zeta.vercel.app/`.
+There is no server code, no database, no login, no form submission, no cookies, no analytics
+and no user supplied content stored or rendered anywhere. The only runtime JavaScript is `main.js`,
+a static file that reads no input from the URL and writes only to fixed elements it created or
+that exist in the HTML. `middleware.js` is a Vercel Routing Middleware that only rewrites page
+requests with `Accept: text/markdown` to the matching `.md` copy.
 
 ## Assets and trust boundaries
 
@@ -18,7 +20,7 @@ URL and writes only to fixed elements it created or that exist in the HTML.
 | Contact email | Public on purpose (`gunjanp520@gmail.com`); expect spam, no secret data sent to it |
 | Repository | Source and docs on GitHub; nothing confidential lives here |
 
-Boundaries: the visitor's browser loading static files from GitHub Pages; outbound links to
+Boundaries: the visitor's browser loading static files from Vercel; outbound links to
 GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inbound data.
 
 ## Controls in place
@@ -39,29 +41,33 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
   `textContent` only. No inline `on*` event attributes exist in any HTML page.
 * **No secrets**: repository and full git history scanned for token and key patterns; none found.
   No `.env`, no credentials, no private keys tracked.
-* **Transport**: GitHub Pages enforces HTTPS and sends `Strict-Transport-Security:
-  max-age=31556952`; plain HTTP redirects with 301 to HTTPS; TLS verification passes. All
-  `href` and `src` values are HTTPS, relative or `mailto:` (no mixed content).
+* **Transport**: Vercel enforces HTTPS and sends `Strict-Transport-Security:
+  max-age=63072000; includeSubDomains; preload`; plain HTTP redirects to HTTPS; TLS
+  verification passes. All `href` and `src` values are HTTPS, relative or `mailto:` (no mixed
+  content). Vercel answers with `Cache-Control: public, max-age=0, must-revalidate`.
 * **Service worker cache (`sw.js`)**: registered only on HTTPS or localhost; caches same-origin
   GET responses only (cross-origin and `sw.js` itself are never cached), with a 48 hour maximum
   age per entry; nothing leaves the browser and no credentials/PII are involved. Allowed by CSP
   `worker-src 'self'`.
 * **Responsible disclosure contact**: `.well-known/security.txt` (RFC 9116) points to the email
   above with an expiry of 2027-12-31. Bump the `Expires` date when it is within a year.
-* **Root-hosted agent files:** `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt`
-  are served from the host root `https://gunjan00001.github.io/`; the site also ships a branded
-  noindex `404.html`, a local Open Graph share card `assets/og.jpg`, and the public resume PDF
-  `resume.pdf` (185 KB) linked from the contact socials and precached.
+* **Root-hosted agent files:** `robots.txt`, `llms.txt`, `llms-full.txt`, `agent.txt`, `sitemap.xml`
+  and `.well-known/security.txt` are served from the host root `https://gunjan-portfolio-zeta.vercel.app/`
+  and point only at that host; none points at the dead `gunjan00001.github.io` host. The site also
+  ships a branded noindex `404.html`, a local Open Graph share card `assets/og.jpg`, the contact
+  photo `assets/gunjan-drone.webp`, and the public resume PDF `resume.pdf` (185 KB) linked from the
+  contact socials and precached.
 * **Public resume PDF:** `resume.pdf` is intentionally published at the owner's request and
   linked from the contact socials. It contains the phone number and email exactly as supplied in
   the resume; the site HTML does not print the phone number.
-* **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD,
-  the `.md` page mirrors) are plain text or JSON without executable content. `middleware.js` and
-  `vercel.json` only serve those `.md` copies with `Content-Type: text/markdown` and
-  `Vary: Accept` when a Vercel request sends `Accept: text/markdown`; GitHub Pages ignores them.
+* **Agent facing files** (`llms.txt`, `llms-full.txt`, `agent.txt`, `robots.txt`, `sitemap.xml`,
+  JSON-LD, the `.md` page mirrors) are plain text or JSON without executable content.
+  `middleware.js` and `vercel.json` only serve those `.md` copies with
+  `Content-Type: text/markdown` and `Vary: Accept` when a Vercel request sends
+  `Accept: text/markdown`, and rewrite `/privacy` to `/privacy/index.html`.
 * **Privacy page:** `/privacy/` is static HTML with a `PrivacyPolicy` JSON-LD block and only
   states what the site actually does: no cookies, analytics, forms or third party runtime
-  requests, and a same origin service worker cache with a 48 hour cap.
+  requests, a Vercel host privacy notice, and a same origin service worker cache with a 48 hour cap.
 
 ## Checks run (2026-12-21)
 
@@ -74,20 +80,22 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | Insecure `http://` href or src scan | None found |
 | `target="_blank"` without `noopener noreferrer` | None (all 55 links hardened) |
 | CSP present on every page | Yes (7 of 7 HTML pages), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
-| Service worker scope | Root scope, same-origin GET only, 17 precached entries (including `privacy/index.html`), 48 h TTL expiry refresh verified |
-| Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
-| Live headers `curl -sI https://gunjan00001.github.io/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
-| TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |
-| Linked external references (arXiv, Hugging Face, ISO, NIST, GitHub, LinkedIn, X) | HTTPS only, opened with `noopener noreferrer` |
+| Service worker scope | Root scope, same-origin GET only, 18 precached entries (including `privacy/index.html` and `assets/gunjan-drone.webp`), 48 h TTL expiry refresh verified |
+| Third party requests at runtime | Zero (font files served from `assets/fonts/`, photo from `assets/gunjan-drone.webp`) |
+| Live headers `https://gunjan-portfolio-zeta.vercel.app/` | `Server: Vercel`, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `Content-Type: text/html; charset=utf-8`, `Cache-Control: public, max-age=0, must-revalidate`; HTTP redirects to HTTPS |
+| Live agent files (`llms.txt`, `llms-full.txt`, `agent.txt`, `robots.txt`, `sitemap.xml`, privacy, `.md` copies) | 200 on the Vercel domain; links in `llms.txt` followed and resolved; `Accept: text/markdown` returns `text/markdown; charset=utf-8` with `Vary: Accept` |
+| TLS verification | Valid certificate, scheme https |
+| Linked external references (arXiv, Hugging Face, ISO, NIST, GitHub, LinkedIn, X, Vercel privacy notice) | HTTPS only, opened with `noopener noreferrer` |
 | Automated pentest with Strix (`strix -t . -m quick -n`) | Not run: Docker daemon not available on this machine and no LLM API key configured for the agent. Manual review above used instead. |
 
-## Residual risks (accepted, GitHub Pages limits)
+## Residual risks (accepted, Vercel static limits)
 
-* GitHub Pages does not allow custom HTTP response headers, so `X-Content-Type-Options`,
-  `X-Frame-Options` / `frame-ancestors`, `Permissions-Policy` and a header level CSP cannot be
-  set. The meta CSP and referrer meta cover the browser enforced parts; there is nothing
-  sensitive to frame or sniff on a static page with no state.
-* `Access-Control-Allow-Origin: *` is GitHub Pages' default on public static files. Content is
+* `vercel.json` configures headers only for the `.md` files (content type, `Vary`, noindex) and
+  the `/privacy` rewrites. `X-Content-Type-Options`, `X-Frame-Options` / `frame-ancestors`,
+  `Permissions-Policy` and a header level CSP are not set on HTML responses yet, so the meta CSP
+  and referrer meta cover the browser enforced parts; there is nothing sensitive to frame or
+  sniff on a static page with no state.
+* `Access-Control-Allow-Origin: *` is Vercel's default on public static files. Content is
   public and no credentials or cookies exist, so this exposes nothing.
 * The email address is intentionally public. Do not send secrets over email.
 * Personal facts (bio, numbers, projects) are maintained by hand; keep them truthful and in sync

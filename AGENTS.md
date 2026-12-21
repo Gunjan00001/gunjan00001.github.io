@@ -55,8 +55,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     - `bugs` — bug fixes, docs, logging-only or other non-feature changes
     Tag the release commit and push the tag (`git tag 1.0.1 && git push origin 1.0.1`), and note
     the tag in that commit's `logs.md` entry. Bump the `?v=X.Y.Z` query on every `style.css` and
-    `main.js` link in all pages with each release: GitHub Pages caches assets for 10 minutes, so
-    without the bump returning visitors keep the old script and CSS.
+    `main.js` link in all pages with each release: CDN and browser caches can keep old assets,
+    so without the bump returning visitors keep the old script and CSS.
 11. **No dashes in visible copy.** Never use `-`, `–` or `—` in anything a visitor can read (body
     copy, titles, meta descriptions, aria-label, buttons, alt text). Use spaces, `·`, `/`, `:`,
     `,` or `→` instead. For negative numbers use the Unicode minus `−`. Exception: HTML
@@ -82,9 +82,10 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 14. **Agent friendly (keep in sync).** AI recruiter and search agents must be able to read the
     whole profile without JavaScript. When content changes, update: the JSON-LD block in each
     page (`index.html`: Person + ProfilePage + ItemList graph; project pages:
-    `SoftwareSourceCode`), `llms.txt`, `llms-full.txt`, `sitemap.xml` (add a `<url>` for any new
+    `SoftwareSourceCode`), `llms.txt`, `llms-full.txt`, `agent.txt`, `sitemap.xml` (add a `<url>` for any new
     page) and `robots.txt` (must stay open: never block crawlers). Keep the canonical URL
-    `https://gunjan00001.github.io/...` accurate on every page. All visible facts
+    `https://gunjan-portfolio-zeta.vercel.app/...` accurate on every page; no public file may
+    point at the dead `gunjan00001.github.io` host. All visible facts
     must exist as real HTML text (no text baked into images, no JS only content). Keep the
     Markdown copies (`index.md`, `projects/*.md`, `privacy/index.md`) in sync and listed in
     `middleware.js`; send `Accept: text/markdown` on Vercel to check negotiation. Never state
@@ -108,11 +109,13 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | File | Purpose |
 |---|---|
 | `index.html` | Main page content + structure. |
-| `404.html` | Branded GitHub Pages not found page (noindex, no JS, root absolute CSS path). |
+| `404.html` | Branded not found page (noindex, no JS, root absolute CSS path). |
 | `privacy/index.html` | Privacy page (served at `/privacy/`, footer linked from every page, precached, `PrivacyPolicy` JSON-LD). |
 | `projects/*.html` | Four main project pages (plain words, method, stack, results, reading); compact weekend build entries for the rest live in `index.html`. |
 | `index.md`, `projects/*.md`, `privacy/index.md` | Markdown copies next to each page for `Accept: text/markdown` negotiation; keep in sync with the HTML content. |
-| `middleware.js`, `vercel.json` | Vercel Routing Middleware and Markdown headers for content negotiation (`middleware.js` serves the `.md` copies when the request asks for `text/markdown`); ignored by GitHub Pages. |
+| `middleware.js`, `vercel.json` | Vercel Routing Middleware and Markdown headers for content negotiation (`middleware.js` serves the `.md` copies when the request asks for `text/markdown`), plus `/privacy` rewrites. |
+| `agent.txt` | Root plain text agent entry point with status, contact, preferred files and selected work; keep URLs on the live Vercel host. |
+| `tests/middleware.test.mjs` | Node built in test for the Markdown negotiation routes; run `node --test tests/middleware.test.mjs`. |
 | `style.css` | Tokens, layout, CSS animations. |
 | `sw.js` | Service worker: same-origin cache-first shell + assets, 48 hour TTL, auto-refresh, offline fallback. |
 | `main.js` | rAF scheduler, hero bot pointer tilt + thruster glow + tap hop, hero name parallax, scramble, typewriter, counters, tilt, magnetic button, cursor, nav/accent observer, copy-email, clock, cache registration. |
@@ -120,6 +123,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `assets/robot.webp` | Hero robot cutout with thruster jets (transparent WebP, 908x903, ~105 KB). |
 | `assets/space-cupola.webp` | Hero backdrop: graded space station cupola over a bright Earth horizon with warm lights (1672x941, ~144 KB). |
 | `assets/og.jpg` | Open Graph / Twitter share card (1200x630 JPEG, graded cupola + thruster robot + name, ~124 KB). |
+| `assets/gunjan-drone.webp` | Contact section photo: Gunjan holding a quadcopter at JIIT Noida (800x800 WebP, ~111 KB). |
 | `resume.pdf` | Public resume PDF (185 KB, owner supplied), linked from contact socials and precached. |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
@@ -137,7 +141,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 
 ## Verify before claiming done
 
-Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), browser title is `Gunjan Pal Portfolio`, no native scrollbar visible but page scrolls, no ticker bar, no progress hairline, no HUD, no scroll-reveal classes/animations; hero is the local thruster robot cutout (`assets/robot.webp`) over the graded cupola (`assets/space-cupola.webp`) with soft thruster glow + pulse; pointer tilt updates `--rx/--ry` and drifts the hero name, tap outside links/buttons adds `.is-happy` and hops the robot; three pill CTAs: filled Projects → `#work`, outlined Resume → `resume.pdf` (new tab), outlined Contact → `#contact`; centered hero footer shows only `Scroll to explore` + line + arrow; selected hero text is translucent; section labels show no small number, and each `data-num` ghost number (02–05) sits aligned to its header hairline with no drift; About has one bio paragraph and no secondary paragraph; Why has no lede, no right-side role/achievement notes, and every role name fits one line; Bench rows show skill names only (no notes) and the Machine Learning group lists four Coursera certificate links; Contact socials show GitHub, LinkedIn with `(7,500+ connections)`, Resume and X with no separate contact note; counter once-only (04, 15+, 03), project/side Details toggles, copy-email toast, rail active + accent morph, reduced motion stills robot/animations, self hosted fonts load, hero fits phones/tablets and short landscape with no overflow. Full-page capture shows every section; Resume link opens `resume.pdf` (200); root-hosted robots.txt / llms.txt / sitemap.xml / security.txt return 200; bad URLs render 404.html; og:image resolves. Also open each of the four project pages and check six sections in order (The idea, System design & data flow with `.flow-chain` stages + `.design-map` rows, Method, Stack, Results, Reading), the hero lede speaks about problems and how without naming the college, no horizontal overflow at 320/375/768/1024/1440, project stack notes still styled via `.leader`/`.note`. Also open `/privacy/` (no cookies or analytics claim, footer link from every page, `PrivacyPolicy` JSON-LD) and check the Markdown mirrors (`index.md`, `projects/*.md`, `privacy/index.md`) match their pages. Validate JSON-LD (including four Coursera credentials), CSP, service worker precache 17 entries, and re-run SECURITY.md checks.
+Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), browser title is `Gunjan Pal Portfolio`, no native scrollbar visible but page scrolls, no ticker bar, no progress hairline, no HUD, no scroll-reveal classes/animations; hero is the local thruster robot cutout (`assets/robot.webp`) over the graded cupola (`assets/space-cupola.webp`) with soft thruster glow + pulse; pointer tilt updates `--rx/--ry` and drifts the hero name, tap outside links/buttons adds `.is-happy` and hops the robot; three pill CTAs: filled Projects → `#work`, outlined Resume → `resume.pdf` (new tab), outlined Contact → `#contact`; centered hero footer shows only `Scroll to explore` + line + arrow; selected hero text is translucent; section labels show no small number, and each `data-num` ghost number (02–05) sits aligned to its header hairline with no drift; About has one bio paragraph and no secondary paragraph; Why has no lede, no right-side role/achievement notes, and every role name fits one line; Bench rows show skill names only (no notes) and the Machine Learning group lists four Coursera certificate links; Contact shows the explicit seeking line (`seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now`) and the local drone photo (`assets/gunjan-drone.webp`) beside the socials GitHub, LinkedIn with `(7,500+ connections)`, Resume and X; counters render final values (04, 15+, 03) in HTML on cold load and count once when scrolled into view; project/side Details toggles, copy-email toast, rail active + accent morph, reduced motion stills robot/animations, self hosted fonts load, hero fits phones/tablets and short landscape with no overflow. Full-page capture shows every section; Resume link opens `resume.pdf` (200); root-hosted robots.txt / llms.txt / llms-full.txt / agent.txt / sitemap.xml / security.txt return 200 on `https://gunjan-portfolio-zeta.vercel.app`; every URL in agent files resolves on that host; bad URLs render 404.html; og:image resolves. Also open each of the four project pages and check six sections in order (The idea, System design & data flow with `.flow-chain` stages + `.design-map` rows, Method, Stack, Results, Reading), the hero lede speaks about problems and how without naming the college, no horizontal overflow at 320/375/768/1024/1440, project stack notes still styled via `.leader`/`.note`. Also open `/privacy/` (no cookies or analytics claim, footer link from every page, `PrivacyPolicy` JSON-LD) and check the Markdown mirrors (`index.md`, `projects/*.md`, `privacy/index.md`) match their pages. Validate JSON-LD (including four Coursera credentials), CSP, service worker precache 18 entries, and re-run SECURITY.md checks.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

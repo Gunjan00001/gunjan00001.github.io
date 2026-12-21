@@ -1029,6 +1029,13 @@ a, button { touch-action: manipulation; }
 .socials a:hover::after { background: var(--clay); }
 .socials a[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
 
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 21rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.contact-copy { min-width: 0; }
+.contact-avail { font-size: 11px; letter-spacing: .1em; line-height: 1.8; text-transform: uppercase; color: var(--sage); margin-bottom: 1.15rem; max-width: 54ch; }
+.contact-photo { margin: 0; justify-self: end; width: 100%; max-width: 21rem; }
+.contact-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line2); border-radius: 2px; filter: saturate(.86) sepia(.08); }
+.contact-photo figcaption { margin-top: .7rem; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
 /* ============ FOOTER / TOAST ============ */
 .foot {
   z-index: 1;
@@ -1232,6 +1239,8 @@ a, button { touch-action: manipulation; }
   .rail span { display: none; }
   .hero-foot { display: none; }
   .about-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-photo { justify-self: start; max-width: 18rem; }
   .projects { grid-template-columns: 1fr; }
   .project-cell:nth-child(even) { margin-top: 0; }
   .bench-grid { grid-template-columns: 1fr; }
@@ -1287,6 +1296,7 @@ a, button { touch-action: manipulation; }
   .hero-cta .btn-line { padding: .6rem .7rem; font-size: 9px; letter-spacing: .07em; gap: .35rem; }
   .hero-cta .btn-ico { width: 10px; height: 10px; }
   .contact-row { align-items: flex-start; flex-direction: column; }
+  .contact-photo { max-width: 16rem; }
   .stat dd { font-size: 2.7rem; }
   .kicker { gap: .35rem 1rem; }
   .more-pad { margin-inline: 1.15rem; }

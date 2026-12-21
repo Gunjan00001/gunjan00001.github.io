@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1320" width="1600" height="1320" role="img" aria-labelledby="title desc">
   <title id="title">Gunjan Portfolio — system flow and architecture</title>
-  <desc id="desc">Flow diagram: visitors and AI agents reach GitHub Pages, static HTML/CSS/JS runs in the browser with a single rAF scheduler and a local WebP robot hero over a space station cupola backdrop, and a release pipeline with security and agent layers keeps everything in sync.</desc>
+  <desc id="desc">Flow diagram: visitors and AI agents reach Vercel, static HTML/CSS/JS runs in the browser with a single rAF scheduler and a local WebP robot hero over a space station cupola backdrop, and a release pipeline with security and agent layers keeps everything in sync.</desc>
   <defs>
     <style>
       text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: #e9e8e4; }
@@ -36,9 +36,9 @@
 
   <!-- header -->
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
-  <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
+  <text x="52" y="88" class="s">static site on Vercel · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.21.0 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.22.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -53,7 +53,7 @@
 
   <rect x="422" y="112" width="760" height="190" class="box"/>
   <rect x="422" y="112" width="6" height="190" rx="3" fill="#9cbd9f"/>
-  <text x="448" y="140" class="h">GitHub Pages · static CDN (HTTPS + HSTS, main / root)</text>
+  <text x="448" y="140" class="h">Vercel · static CDN (HTTPS + HSTS, main / root)</text>
   <g class="t">
     <rect x="448" y="154" width="210" height="34" class="chip"/><text x="460" y="176">index.html</text>
     <rect x="668" y="154" width="220" height="34" class="chip"/><text x="680" y="176">projects/*.html (4 main project pages)</text>
@@ -182,7 +182,7 @@
   </g>
   <g class="t">
     <rect x="64" y="846" width="760" height="54" class="chip"/>
-    <text x="78" y="868">Project page (x4):  plain-words lede → The idea → System design & data flow (stages + design map) → How it works → Stack →</text>
+    <text x="78" y="868">Project page (x4):  plain-words lede → The idea → System design &amp; data flow (stages + design map) → How it works → Stack →</text>
     <text x="78" y="886">Results / status → Reading (real papers) → next / all projects · CSP + JSON-LD + shared css/js</text>
     <rect x="840" y="846" width="696" height="54" class="chip"/>
     <text x="854" y="868">Project card: hover spec sheet (Problem / Approach / Stack) · Details + expands outcome,</text>

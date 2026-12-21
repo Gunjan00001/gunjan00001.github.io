@@ -1,6 +1,6 @@
 # Schlüsselbild · Gunjan Pal
 
-Canonical: https://gunjan00001.github.io/projects/schluesselbild.html
+Canonical: https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.html
 Repo: https://github.com/Gunjan00001/Schl-sselbild
 
 In plain words: a secret printed on paper normally means anyone walking by can read it. Here the page is encrypted noise, and only someone wearing a Quest 3 headset sees the real message float on top of it.

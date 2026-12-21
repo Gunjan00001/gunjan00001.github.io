@@ -12,12 +12,12 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 
 | Principle | What it means here |
 |---|---|
-| Static first | No server code, database, login, cookies or analytics. Every page is plain HTML served by GitHub Pages. |
+| Static first | No server code, database, login, cookies or analytics. Every page is plain HTML served by Vercel at `https://gunjan-portfolio-zeta.vercel.app/`. |
 | Zero dependencies | No framework, bundler, npm or third party runtime request. Fonts are self hosted. |
 | Raw browser APIs | Hand written CSS, vanilla JS through one `requestAnimationFrame` scheduler, local WebP hero robot and backdrop driven by CSS transforms. |
 | Sharp and light | Native resolution local WebP hero images, compositor only CSS transform animations, one rAF task that sleeps when pointers settle. |
 | Honest content | Facts trace to the owner supplied resume (`resume.pdf`) and repo READMEs; no invented experience; resume PDF published at owner request. |
-| Readable by people and agents | Real HTML text, JSON-LD on every page, `llms.txt` / `llms-full.txt`, open `robots.txt`, `sitemap.xml`. |
+| Readable by people and agents | Real HTML text, JSON-LD on every page, `llms.txt` / `llms-full.txt` / `agent.txt`, Markdown copies served via `Accept: text/markdown` on Vercel, open `robots.txt`, `sitemap.xml`. |
 | Logged | Every edit appends an entry to `logs.md`; versions are tagged `major.minor.bugs`. |
 | Cached with a limit | A same-origin service worker serves the shell cache-first for at most 48 hours per entry, then refreshes from the network. |
 
@@ -26,19 +26,26 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 ```
 .
 ├─ index.html                 single page portfolio (hero, about, work, bench, why, contact)
-├─ 404.html                   branded GitHub Pages not found page (noindex, no JS)
+├─ 404.html                   branded not found page (noindex, no JS, root absolute assets)
+├─ privacy/index.html         privacy policy page served at /privacy/ (PrivacyPolicy JSON-LD)
 ├─ projects/                  four main project pages
 │  ├─ asr.html                 P.01 1 Bit Speech Recognition (both approaches)
 │  ├─ schluesselbild.html      P.02 Schlüsselbild
 │  ├─ scene-change-3d.html     P.03 3D Scene Change Detection
 │  └─ rootssecure.html         P.04 RootsSecure
+├─ index.md · projects/*.md · privacy/index.md  Markdown copies for agent negotiation
+├─ middleware.js               Vercel Routing Middleware: Accept text/markdown -> .md copy
+├─ vercel.json                 Vercel Markdown headers and /privacy rewrites
+├─ agent.txt                   root plain text agent index (status, links, work, privacy)
 ├─ style.css                  tokens, layout, CSS animations, @font-face, project page styles
 ├─ main.js                    rAF scheduler, hero robot tilt + thruster glow + tap hop, all interactions, cache registration
 ├─ resume.pdf                 public resume PDF (185 KB, precached, linked from contact socials)
 ├─ sw.js                      service worker: cache-first shell + assets, 48 h TTL, auto-refresh
+├─ tests/middleware.test.mjs  Node built in test for Markdown negotiation routes
 ├─ assets/
 │  ├─ robot.webp              hero robot cutout with thruster jets (transparent WebP, 908x903)
 │  ├─ space-cupola.webp       graded hero backdrop (cupola, bright Earth horizon, warm lights)
+│  ├─ gunjan-drone.webp       contact section photo: Gunjan holding a quadcopter at JIIT Noida (800x800)
 │  ├─ og.jpg                  Open Graph / Twitter share card (1200x630 JPEG, graded cupola + thruster robot)
 │  └─ fonts/                  5 woff2 latin subsets (Fraunces, IBM Plex Mono)
 ├─ docs/
@@ -47,9 +54,9 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 │  ├─ flow.svg                the flow diagram (rendered SVG)
 │  └─ AUDIT-2026-12-18.md     production readiness report
 ├─ .well-known/security.txt   RFC 9116 disclosure contact
-├─ .nojekyll                  serve dotfiles and folders raw on GitHub Pages
-├─ robots.txt                 crawlers + AI bots allowed, sitemap reference
-├─ sitemap.xml                5 page URLs
+├─ .nojekyll                  legacy static host flag; keep dotfiles and folders served raw
+├─ robots.txt                 crawlers + AI bots allowed, sitemap reference on the Vercel host
+├─ sitemap.xml                6 page URLs
 ├─ llms.txt · llms-full.txt   compact + complete site text for AI agents
 ├─ README.md                  visitor facing overview
 ├─ AGENTS.md                  hard rules for contributors and agents
@@ -59,12 +66,13 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 └─ logs.md                    append only change log (required on every edit)
 ```
 
-The repository is the GitHub user site `gunjan00001.github.io`, so the site is served from the host
-root `https://gunjan00001.github.io/` and `robots.txt`, `llms.txt`, `sitemap.xml`,
-`.well-known/security.txt` resolve at the root. `404.html` is served by GitHub Pages for bad URLs.
+The canonical site is served by Vercel from the repo root at `https://gunjan-portfolio-zeta.vercel.app/`,
+so `robots.txt`, `llms.txt`, `llms-full.txt`, `agent.txt`, `sitemap.xml` and `.well-known/security.txt`
+resolve at the root. `404.html` is served by Vercel for bad URLs. The old `gunjan00001.github.io` host
+is not a live GitHub Pages site and no public file points at it.
 
 Runtime dependency graph: `index.html` and `projects/*.html` → `style.css?v=…` + `main.js?v=…` →
-`assets/robot.webp`, `assets/space-cupola.webp` + `assets/fonts/*.woff2`. Nothing else is requested at runtime. On HTTPS (or
+`assets/robot.webp`, `assets/space-cupola.webp`, `assets/gunjan-drone.webp` (contact) + `assets/fonts/*.woff2`. Nothing else is requested at runtime. On HTTPS (or
 localhost) `main.js` also registers the same-origin service worker `sw.js` (optional cache layer,
 see section 7).
 
@@ -98,7 +106,7 @@ body[data-accent="ochre"]
 ```
 
 Intro copy markers: `data-split` splits the h1 into letter spans; `data-scramble` holds the final
-role string; `#nowText` is the typewriter target; `.count[data-to][data-pad]` drive stat counters.
+role string; `#nowText` is the typewriter target; `.count[data-to][data-pad]` drive stat counters and carry their final values (`04`, `15`, `03`) in HTML so cold readers never see `00`.
 
 ### 3.2 Project page template (`projects/*.html`)
 
@@ -123,7 +131,7 @@ the hero bot, rail, counters or copy button.
 
 Standalone, no JS, `noindex`; reuses `.proj-top`, `.proj-wrap`, `.proj-hero`, `.proj-link` and
 `.foot` with root absolute `/style.css?v=…`, links back to `/` and `/#work`, the same CSP and
-referrer meta as content pages. GitHub Pages serves it automatically for unknown paths.
+referrer meta as content pages. Vercel serves it automatically for unknown paths.
 
 ## 4. CSS architecture (`style.css`)
 
@@ -208,7 +216,7 @@ function frame(now) {
 
 ### 5.2 Observers and events
 
-* Counter IO (`threshold 0.5` on each `.count`): starts tween once.
+* Counter IO (`threshold 0.5` on each `.count`): starts the tween once when a counter scrolls into view; the final values stay in the HTML until then.
 * Nav IO (`rootMargin -45% 0px -50% 0px`): active rail link + `body[data-accent]` from
   `section.dataset.accent`.
 * Hero IO (`threshold 0`): toggles `.is-paused` on the hero bot (pauses the CSS float) and
@@ -278,10 +286,10 @@ whole site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.21.0` (bump with every release) |
+| Cache name | `portfolio-1.22.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
-| Precached shell (17 entries) | `./`, `index.html`, `resume.pdf`, `privacy/index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
+| Precached shell (18 entries) | `./`, `index.html`, `resume.pdf`, `privacy/index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, `assets/gunjan-drone.webp`, five `assets/fonts/*.woff2` |
 | Handled requests | same-origin GET navigations + static assets (`.css .js .svg .woff2 .png .jpg .webp .ico`); cross-origin and `sw.js` itself are never intercepted |
 | CSP | `worker-src 'self'` added alongside `script-src 'self'` on all seven HTML pages |
 
@@ -299,14 +307,15 @@ whole site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.21.0` becomes `portfolio-1.22.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.0` becomes `portfolio-1.23.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
-GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
+Vercel answers with `Cache-Control: public, max-age=0, must-revalidate`, so HTML revalidates on each
+request while the service worker still serves its cached copy until the new worker activates.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.21.0` with 17 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.22.0` with 18 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project and
 privacy pages were controlled by the same root worker.
 
@@ -316,7 +325,7 @@ privacy pages were controlled by the same root worker.
 |---|---|---|
 | `splitName` | `.hero-name[data-split]` | splits text into `.letter` spans with `--i` delay; adds `aria-label` |
 | `initScramble` | `[data-scramble]` | decodes final string from random glyphs over ~1.5 s; skips under reduced motion |
-| `initCounters` | `.count[data-to]` | easeOutExpo count-up (1.5 s), zero padded with `data-pad` |
+| `initCounters` | `.count[data-to]` | easeOutExpo count-up (1.5 s) started once on intersection, zero padded with `data-pad`; final value lives in HTML and stays visible for no-JS, reduced motion and offscreen cold readers |
 | `initNav` | `.rail a[data-target]`, sections | active link + body accent from visible section |
 | `initTypist` | `#nowText` | types, holds 1.7 s, deletes, cycles phrases; pauses when About offscreen |
 | `initCursor` | `.cursor`, `.cursor-dot`, `.cursor-ring` | fine pointers only; dot chase 42, ring 15, scale 1 → 1.7 on links/buttons/cards |
@@ -355,11 +364,11 @@ privacy pages were controlled by the same root worker.
   achievements and the Resume social link. Zero `<!-- TODO: resume … -->` markers remain; the
   marker convention stays for future changes.
 * Numbers shown: focus areas 04, public projects 15+, year of study 03 (third year B.Tech ECM,
-  2024 to 2028), 7,500+ LinkedIn connections. Status wording: `[ open to product-driven work ]`.
+  2024 to 2028), 7,500+ LinkedIn connections. Status wording: `[ seeking a paid internship · available now ]`; the Contact section and agent files carry the full `seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now` line.
 * Project copy must stay traceable to each repo README; papers link to real arXiv/HF/ISO/NIST
   pages.
 * Voice rules (see `AGENTS.md`): first person, plain, no hyphens or dashes in visible copy (short
-  user approved string "product-driven" excepted), no neon, no marketing fluff.
+  technical names and code identifiers excepted), no neon, no marketing fluff.
 
 ## 11. Agent and SEO layer
 
@@ -397,15 +406,16 @@ Summary only — details, check results and residual risk live in `SECURITY.md`.
   `window.open`; dynamic text uses `textContent`. No inline `on*` attributes.
 * Repo and history contain no secrets; `.nojekyll`; disclosure contact in
   `.well-known/security.txt`.
-* Platform: GitHub Pages enforces HTTPS + HSTS and redirects HTTP → HTTPS; custom response
-  headers are not available on Pages (meta CSP/referrer cover the browser enforced parts).
+* Platform: Vercel enforces HTTPS + HSTS (`max-age=63072000; includeSubDomains; preload`) and
+  redirects HTTP to HTTPS. `vercel.json` sets headers for the `.md` copies only; meta CSP and
+  referrer cover the browser enforced parts on HTML pages.
 
 ## 13. Quality checks and release runbook
 
 Checklist for every change (also in `AGENTS.md`):
 
-1. `node --check main.js`.
-2. JSON-LD parses on all six content pages (home, four project pages, privacy); dash scan clean for visible copy; no `internship` wording.
+1. `node --check main.js` and `node --check sw.js`; `node --test tests/middleware.test.mjs`.
+2. JSON-LD parses on all six content pages (home, four project pages, privacy); dash scan clean for visible copy; the paid internship status line matches `index.html`, `llms.txt`, `llms-full.txt` and `agent.txt`.
 3. Secret pattern scan (working tree + `git log -p --all`); JS sink scan; inline handler scan;
    `http://` link scan; `noopener noreferrer` coverage.
 4. Local browser pass: console clean (ignore extension blob noise); thruster robot + graded cupola
@@ -418,8 +428,8 @@ Checklist for every change (also in `AGENTS.md`):
    hero content from the top with the robot in its reserved band and no horizontal overflow.
 6. Live: Pages status `built`, HTTP 200 for home, assets, docs, llms, robots, sitemap,
    security.txt; version query on assets matches the new tag.
-7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (17 entries, including `resume.pdf` and `privacy/index.html`) together with the
-   `?v=X.Y.Z` links on all seven HTML pages (including 404.html stylesheet and privacy page); root agent files respond 200; `/privacy/` and the `.md` mirrors respond 200; 404.html renders on a bad URL; confirm the new worker activates and the old cache is
+7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (18 entries, including `resume.pdf`, `privacy/index.html` and `assets/gunjan-drone.webp`) together with the
+   `?v=X.Y.Z` links on all seven HTML pages (including 404.html stylesheet and privacy page); root agent files (`robots.txt`, `llms.txt`, `llms-full.txt`, `agent.txt`, `sitemap.xml`, `.well-known/security.txt`) respond 200 on the Vercel host; `/privacy/` and the `.md` mirrors respond 200; follow links from `llms.txt`; 404.html renders on a bad URL; confirm the new worker activates and the old cache is
    deleted (DevTools → Application → Cache Storage / Service Workers).
 8. Append `logs.md` entry naming files, what changed, why and the tag; prepend `DECISIONS.md` for
    non trivial choices.
@@ -435,7 +445,7 @@ Checklist for every change (also in `AGENTS.md`):
 | Hero links not clickable | Tap handler must skip presses starting on `a, button` and only add `.is-happy` on pointerup under 6px; never capture the pointer on hero pointerdown. |
 | Smooth scroll seems slow in automated tests | Headless/occluded tabs throttle rAF; verify in a normal focused window. |
 | JSON-LD / CSP issues | Run the parse check; CSP `style-src` needs `'unsafe-inline'` for inline style attributes; scripts stay `'self'`. |
-| Recruiter sees old files after a deploy | GitHub Pages caches HTML up to 10 min; the SW cache is replaced as soon as the new `sw.js` (bumped `CACHE`) activates on the next visit. A hard refresh forces it immediately. Check DevTools → Application → Cache Storage shows the new `portfolio-X.Y.Z` cache. |
+| Recruiter sees old files after a deploy | Vercel serves `Cache-Control: public, max-age=0, must-revalidate`; the SW cache is replaced as soon as the new `sw.js` (bumped `CACHE`) activates on the next visit. A hard refresh forces it immediately. Check DevTools → Application → Cache Storage shows the new `portfolio-X.Y.Z` cache. |
 | Service worker not registered | Expected on `file://`, plain HTTP non-localhost, private mode or when the browser blocks storage. The site still works via normal HTTP caching. Verify `worker-src 'self'` is still in the CSP meta. |
 | Flow diagram out of date | Update `docs/flow.svg` and the Mermaid block in `docs/FLOW.md`, log the change, bump the version chip in the SVG. |
 

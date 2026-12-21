@@ -1,6 +1,6 @@
 # Gunjan · full profile and project write ups (plain text for agents)
 
-Source: https://gunjan00001.github.io/
+Source: https://gunjan-portfolio-zeta.vercel.app/
 Last updated: 2026-12-21
 Language: en
 
@@ -16,15 +16,16 @@ Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebr
 Focus areas: Robotics · Machine Learning · Computer Vision · Edge AI
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
 Portfolio site hero: the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights over the graded space station cupola backdrop showing a bright Earth horizon and warm cockpit lights (local WebP assets assets/robot.webp and assets/space-cupola.webp), with a soft muted cool blue thruster glow under it. Pointer movement tilts the robot while the hero name drifts opposite, a tap outside links and buttons makes the robot hop, the idle float and thruster pulse pause offscreen, and reduced motion keeps a still image. Three pill buttons on the landing hero open Projects (#work), the resume PDF (resume.pdf) and Contact (#contact). Centered footer scroll cue only; no HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader.
-Status: open to product-driven work (product-driven work or early career roles in robotics, ML, computer vision or edge AI)
+Status: seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now
 
 Contact
 - Email: gunjanp520@gmail.com
-- Resume: https://gunjan00001.github.io/resume.pdf
+- Agent index: https://gunjan-portfolio-zeta.vercel.app/agent.txt
+- Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
 - GitHub: https://github.com/Gunjan00001
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
 - X: https://x.com/Gunjanpaljii
-- Privacy: https://gunjan00001.github.io/privacy/
+- Privacy: https://gunjan-portfolio-zeta.vercel.app/privacy/
 
 Achievements
 - Winner, Droidrun Devsprint (2026): won a national mobile and systems development competition.
@@ -42,7 +43,7 @@ Hero line
 About (bench notes)
 "I'm a third year Electronics and Computer Engineering student at JIIT Noida, working where software meets the physical world: debugging training runs, building vision and robotics systems on real hardware, and sitting with the people who will use a tool to make sure it actually fits their day.
 
-My path runs through four lanes: robotics, machine learning, computer vision and edge AI. The overlap is the point: systems that are built, tested, and actually used. I work on 3D reconstruction and scene understanding, quantized speech models, edge computer vision on Raspberry Pi, and drone and robotics systems, and I'm looking for a team where I can build product-driven systems end to end."
+My path runs through four lanes: robotics, machine learning, computer vision and edge AI. The overlap is the point: systems that are built, tested, and actually used. I work on 3D reconstruction and scene understanding, quantized speech models, edge computer vision on Raspberry Pi, and drone and robotics systems. I am seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now."
 
 Numbers shown on the site
 - Focus areas: 4 (robotics, ML, computer vision, edge AI)
@@ -103,16 +104,16 @@ Achievements
 Lede: "I'm a third year Electronics and Computer Engineering student at JIIT Noida who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results. Here is what that looks like in practice."
 
 01 I cover the whole stack
-Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.
+Hardware, models and deployment are one bench for me. I took a 593M parameter speech model down to 2 bit weights and it still holds a 2.58% word error rate in 1.13 GB, so it runs off a laptop. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.
 
 02 I measure honestly
-My write ups publish the numbers that hurt: packed inference running around 20x slower than FP32, and a 3D change detector scoring 0.0000 on an external benchmark. You get the real picture before you bet on it.
+My write ups publish the numbers that hurt: packed inference running around 20x slower than FP32, and a 3D change detector scoring 0.0000 on the external SceneDiff benchmark because it is tuned for small tabletop scenes, not full room scans. You get the real picture before you bet on it.
 
 03 I make hard ideas easy to use
 Low bit speech models, inverse kinematics and encrypted AR pages are heavy topics. I explain them in plain words, in talks, in demos and on every project page, so engineers, customers and leadership all follow the same story.
 
 04 I own outcomes and bring people along
-Accountability and responsibility are habits, not badges. I step up when something breaks, mentor teammates, listen before building and stay until the system runs without me. I also lead teams: Technical Head, CICR Robotics Club, JIIT, and Management Head, Dronotics Drone Club, JIIT.
+For your team I pick up the unclear problem, ask the people who will use the tool what they need, and stay until it ships and runs without me. I also lead teams: Technical Head, CICR Robotics Club, JIIT, and Management Head, Dronotics Drone Club, JIIT.
 
 Leadership and clubs
 - Technical Head, CICR Robotics Club, JIIT (January 2025 to Present): leads robotics, embedded systems and computer vision projects, coordinating engineering teams from prototype development through technical implementation and demonstrations
@@ -125,7 +126,7 @@ Leadership and clubs
 
 -------------------------------------------------------------------------------
 P.01 1 Bit Speech Recognition (two approaches)
-Page: https://gunjan00001.github.io/projects/asr.html
+Page: https://gunjan-portfolio-zeta.vercel.app/projects/asr.html
 Repos: https://github.com/Gunjan00001/ASR_1bit (Approach A, Wav2Vec2 Conformer)
        https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach (Approach B, Qwen3 ASR)
 Tags: Machine Learning, Speech
@@ -153,7 +154,7 @@ Research: wav2vec 2.0 (arXiv:2006.11477), Conformer (arXiv:2005.08100), CTC (Gra
 
 -------------------------------------------------------------------------------
 P.02 Schlüsselbild
-Page: https://gunjan00001.github.io/projects/schluesselbild.html
+Page: https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.html
 Repo: https://github.com/Gunjan00001/Schl-sselbild
 Tags: XR, Cryptography, Vision
 
@@ -166,18 +167,18 @@ References: NIST SP 800 38D (GCM), ISO/IEC 18004 (QR code), ZXing library.
 
 -------------------------------------------------------------------------------
 P.03 3D Scene Change Detection
-Page: https://gunjan00001.github.io/projects/scene-change-3d.html
+Page: https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.html
 Repo: https://github.com/Gunjan00001/Humanoid
 Tags: Computer Vision, 3D
 
 In plain words: film a room with your phone, change something in it, film it again. This system builds one 3D model of the room and tells you what moved, what appeared and what left.
 Method: VGGT 1B reconstructs each clip into a shared coordinate frame; DINOv2 large features match object regions across time; Qwen3 VL 32B Instruct (8B fallback) names the changes; SAM 2 masks optional and off by default; a 3D viewer places each change with a label and sentence. One command runs the pipeline; on a cluster it submits and polls its own GPU job.
-Results (frozen v1.0.0): 10 of 14 true changes found across six development scenes (71.4% recall, 4 extras); 2 of 5 on a held out pair; 0.0000 obj/sc AP on the external SceneDiff benchmark (13 of 20 validation pairs unprocessable, rest no true positives; even perfect ground truth masks scored only 0.1147 through the adapter, showing the pipeline is tuned for small tabletop scenes). The docs publish these limits on purpose.
+Results (frozen v1.0.0): 10 of 14 true changes found across six development scenes (71.4% recall, 4 extras); 2 of 5 on a held out pair; 0.0000 obj/sc AP on the external SceneDiff benchmark because the pipeline is tuned for small tabletop scenes, not full room scans (13 of 20 validation pairs unprocessable, rest no true positives; even perfect ground truth masks scored only 0.1147 through the adapter, so the adapter is not the cause). The docs publish these limits on purpose.
 References: VGGT (arXiv:2503.11651), DINOv2 (arXiv:2304.07193), SAM 2 (arXiv:2408.00714), Qwen3 VL 32B Instruct model card.
 
 -------------------------------------------------------------------------------
 P.04 RootsSecure
-Page: https://gunjan00001.github.io/projects/rootssecure.html
+Page: https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.html
 Org: https://github.com/RootsSecure
 Repos: https://github.com/RootsSecure/algo_main (hybrid Python and C++ edge platform)
        https://github.com/RootsSecure/app (Kotlin Android command center)
@@ -271,7 +272,7 @@ P.02 Schlüsselbild
 
 P.03 3D Scene Change Detection
 - Two phone clips of the same small indoor/tabletop space -> VGGT 1B produces camera information, depth maps and point clouds per clip -> align both into one shared 3D coordinate frame -> DINOv2 large region features match objects across time (stayed, moved, new, missing) -> Qwen3 VL 32B Instruct (8B fallback) labels matched objects and a template writes a short sentence; SAM 2 masks optional and off by default -> change record = type (moved/added/removed), label, sentence, 3D location -> 3D viewer anchors changes in space and evaluation scripts grade with ground truth/SceneDiff adapter.
-- Orchestration: one command runs locally or on a cluster submits and polls its own GPU job. SceneDiff: 0.0000 obj/sc AP; 13 of 20 validation pairs unprocessable, rest no true positives; perfect ground truth masks only 0.1147 via adapter (adapter not left cause; tuned to small tabletop scenes). Dev 10/14 true changes (71.4% recall) with 4 extras; held out 2/5.
+- Orchestration: one command runs locally or on a cluster submits and polls its own GPU job. SceneDiff: 0.0000 obj/sc AP because the pipeline is tuned for small tabletop scenes, not full room scans; 13 of 20 validation pairs unprocessable, rest no true positives; perfect ground truth masks only 0.1147 via adapter (adapter not left cause). Dev 10/14 true changes (71.4% recall) with 4 extras; held out 2/5.
 
 P.04 RootsSecure
 - Edge (algo_main, hybrid Python and C++): Raspberry Pi camera frames -> native C++ V4L2 capture thread -> OpenCV MOG2 motion gate drops static frames -> INT8 NCNN YOLO with Vulkan compute and 4 threads detects JCB machines, tractors and humans -> Python Logic Engine 5 frame sustained confidence rule -> structured JSON alert with 1080p photo proof and AI reasoning -> paho-mqtt publishes on sentinel/+/alerts through local broker 192.168.4.1:1883; hourly hardware health (CPU temperature, battery) on sentinel/+/heartbeat.
@@ -281,28 +282,29 @@ P.04 RootsSecure
 ===============================================================================
 PRIVACY
 ===============================================================================
-Privacy page: https://gunjan00001.github.io/privacy/
-This portfolio is a static site. It has no accounts, no forms, no cookies and no analytics, and it loads no third party scripts, fonts or images at runtime. Fonts, scripts, styles and images come from the same domain. The only browser storage is a same origin service worker cache of the site's own files (pages, styles, script, fonts, images and resume PDF), kept for up to 48 hours; it makes no cross origin requests and sends nothing to the owner. The canonical host is GitHub Pages, which may process standard request logs under the GitHub privacy statement; the site does not receive or keep those server logs. On the home page, the email button copies gunjanp520@gmail.com on the visitor's device and the mail link opens the visitor's own mail app. Outbound links follow those sites' own privacy policies. The public resume PDF contains the phone number and email supplied for recruiting. Last updated: 2026-12-21.
+Privacy page: https://gunjan-portfolio-zeta.vercel.app/privacy/
+This portfolio is a static site. It has no accounts, no forms, no cookies and no analytics, and it loads no third party scripts, fonts or images at runtime. Fonts, scripts, styles and images come from the same domain. The only browser storage is a same origin service worker cache of the site's own files (pages, styles, script, fonts, images and resume PDF), kept for up to 48 hours; it makes no cross origin requests and sends nothing to the owner. The canonical host is Vercel, which may process standard request logs under the Vercel privacy notice (https://vercel.com/legal/privacy-notice); the site does not receive or keep those server logs. On the home page, the email button copies gunjanp520@gmail.com on the visitor's device and the mail link opens the visitor's own mail app. Outbound links follow those sites' own privacy policies. The public resume PDF contains the phone number and email supplied for recruiting. Last updated: 2026-12-21.
 
 ===============================================================================
 5. SITE MAP
 ===============================================================================
-- https://gunjan00001.github.io/ (home)
-- https://gunjan00001.github.io/privacy/ (privacy)
-- https://gunjan00001.github.io/resume.pdf (resume)
-- https://gunjan00001.github.io/projects/asr.html
-- https://gunjan00001.github.io/projects/schluesselbild.html
-- https://gunjan00001.github.io/projects/scene-change-3d.html
-- https://gunjan00001.github.io/projects/rootssecure.html
-- https://gunjan00001.github.io/index.md (Markdown copy of home)
-- https://gunjan00001.github.io/projects/asr.md (Markdown copy)
-- https://gunjan00001.github.io/projects/schluesselbild.md (Markdown copy)
-- https://gunjan00001.github.io/projects/scene-change-3d.md (Markdown copy)
-- https://gunjan00001.github.io/projects/rootssecure.md (Markdown copy)
-- https://gunjan00001.github.io/privacy/index.md (Markdown copy)
-- https://gunjan00001.github.io/llms.txt
-- https://gunjan00001.github.io/llms-full.txt
-- https://gunjan00001.github.io/sitemap.xml
-- https://github.com/Gunjan00001/gunjan00001.github.io (source)
+- https://gunjan-portfolio-zeta.vercel.app/ (home)
+- https://gunjan-portfolio-zeta.vercel.app/privacy/ (privacy)
+- https://gunjan-portfolio-zeta.vercel.app/resume.pdf (resume)
+- https://gunjan-portfolio-zeta.vercel.app/projects/asr.html
+- https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.html
+- https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.html
+- https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.html
+- https://gunjan-portfolio-zeta.vercel.app/index.md (Markdown copy of home)
+- https://gunjan-portfolio-zeta.vercel.app/projects/asr.md (Markdown copy)
+- https://gunjan-portfolio-zeta.vercel.app/projects/schluesselbild.md (Markdown copy)
+- https://gunjan-portfolio-zeta.vercel.app/projects/scene-change-3d.md (Markdown copy)
+- https://gunjan-portfolio-zeta.vercel.app/projects/rootssecure.md (Markdown copy)
+- https://gunjan-portfolio-zeta.vercel.app/privacy/index.md (Markdown copy)
+- https://gunjan-portfolio-zeta.vercel.app/llms.txt
+- https://gunjan-portfolio-zeta.vercel.app/llms-full.txt
+- https://gunjan-portfolio-zeta.vercel.app/agent.txt
+- https://gunjan-portfolio-zeta.vercel.app/sitemap.xml
+- https://github.com/Gunjan00001/portfolio_01 (source)
 
 Contact for roles, collaborations or questions: gunjanp520@gmail.com

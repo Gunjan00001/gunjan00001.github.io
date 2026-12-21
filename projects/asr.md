@@ -1,6 +1,6 @@
 # 1 Bit Speech Recognition · Gunjan Pal
 
-Canonical: https://gunjan00001.github.io/projects/asr.html
+Canonical: https://gunjan-portfolio-zeta.vercel.app/projects/asr.html
 Repos: https://github.com/Gunjan00001/ASR_1bit (Approach A) and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach (Approach B)
 
 In plain words: speech models are accurate but heavy. This project asks one question twice, with two model families: how small or how cheap can the weights get while the word error rate stays honest and usable?
