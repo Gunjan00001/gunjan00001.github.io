@@ -8,7 +8,7 @@ Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
 Privacy: https://gunjan-portfolio-zeta.vercel.app/privacy/
 Language: en
 Status: seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now
-When to use: reach out about a paid internship in ML, computer vision or robotics (remote or Delhi NCR, available now), open source collaborations, or feedback on the work. Email gunjanp520@gmail.com, view the resume at https://gunjan-portfolio-zeta.vercel.app/resume.pdf, or connect on LinkedIn (7,500+ connections).
+When to use: reach out about a paid internship in ML, computer vision or robotics (remote or Delhi NCR, available now), open source collaborations, or feedback on the work. Email gunjanp520@gmail.com, view the resume at https://gunjan-portfolio-zeta.vercel.app/resume.pdf, or connect on LinkedIn (8,000+ connections).
 
 ## Profile
 
@@ -21,7 +21,7 @@ When to use: reach out about a paid internship in ML, computer vision or robotic
 - Email: gunjanp520@gmail.com
 - Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
 - GitHub: https://github.com/Gunjan00001
-- LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
+- LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (8,000+ connections)
 - X: https://x.com/Gunjanpaljii
 - Achievements: Winner, Droidrun Devsprint (2026), a national mobile and systems development competition. Finalist, Sky Maneuver Drone Competition, contributed to autonomous flight and real time obstacle avoidance in a competitive robotics team.
 - AI tools: uses modern AI tools effectively and actually derives value from them, not just demos.

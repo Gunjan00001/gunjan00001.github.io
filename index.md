@@ -15,7 +15,7 @@ Gunjan Pal is a third year B.Tech student in Electronics and Computer Engineerin
 * Email: gunjanp520@gmail.com
 * Resume: https://gunjan-portfolio-zeta.vercel.app/resume.pdf
 * GitHub: https://github.com/Gunjan00001
-* LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
+* LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (8,000+ connections)
 * X: https://x.com/Gunjanpaljii
 
 ## Selected work

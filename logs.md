@@ -422,3 +422,10 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `README.md` (merged the duplicated "Share card, 404 and resume" bullet into one; JSON-LD line now mentions the `PrivacyPolicy` block on `/privacy/`), `sw.js` (cache `portfolio-1.22.3`, `?v=1.22.3`), all 7 HTML pages (`?v=1.22.3`), `SECURITY.md` (release 1.22.3), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.22.3), `logs.md`. Tag `1.22.3`.
 - **Why:** remove duplicated README documentation and record a small docs contribution on the public repo profile.
+
+
+## 2026-12-23 — v1.22.4: LinkedIn connections 7,500+ to 8,000+
+
+- **Files:** `index.html` (Contact socials meta `(8,000+ connections)`; `?v=1.22.4`), `README.md`, `AGENTS.md`, `agent.txt`, `index.md`, `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/FLOW.md` (all 8,000+ connections), `sw.js` (cache `portfolio-1.22.4`, `?v=1.22.4`, 18 entries unchanged), `404.html`, `privacy/index.html`, `projects/asr.html`, `rootssecure.html`, `scene-change-3d.html`, `schluesselbild.html` (`?v=1.22.4`), `SECURITY.md` (release 1.22.4), `docs/flow.svg` (v1.22.4), `docs/AUDIT-2026-12-18.md` (Addendum 27), `logs.md`. Tag `1.22.4`. Historical entries keep 7,500+.
+- **Why:** owner updated LinkedIn connections to 8,000+.
+- **Verified:** 7,500+ absent outside historical entries; 8,000+ present on page, JSON/agent files and current docs; 7 HTML pages at `?v=1.22.4`; tests 4/4; live Vercel checked after push.

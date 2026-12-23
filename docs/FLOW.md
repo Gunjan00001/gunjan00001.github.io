@@ -166,7 +166,7 @@ flowchart TD
 * Index pages flow: `01 Signal` (three pill CTAs) → `02 Bench notes` (one bio paragraph) →
   `03 Things I've built` (no lede) → `04 Bench` (skill names only + Coursera cert links + trimmed
   human skills) → `05 Why hire me` (four cards, no lede, one-line leadership + achievements) →
-  `06 Contact` (socials with `LinkedIn (7,500+ connections)`, Resume PDF, X; no note line) → footer.
+  `06 Contact` (socials with `LinkedIn (8,000+ connections)`, Resume PDF, X; no note line) → footer.
 * Project cards: hover/focus shows the spec sheet (Problem / Approach / Stack) and a scanner
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.

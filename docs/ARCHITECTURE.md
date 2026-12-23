@@ -99,7 +99,7 @@ body[data-accent="ochre"]
 │  ├─ section#why             05 Why you should hire me: 4 .why-card (no lede), .why-roles leadership strip
 │  │                            (one-line role names only) + achievements strip (one-line, no notes)
 │  └─ section#contact         06 Contact: heading, magnetic copy button (#copyEmail), mailto, socials
-│                              GitHub, LinkedIn + (7,500+ connections) bracket, Resume PDF, X; no standalone note
+│                              GitHub, LinkedIn + (8,000+ connections) bracket, Resume PDF, X; no standalone note
 ├─ footer.foot                copyright, status text, live local clock (#clock)
 ├─ .toast                     aria-live status for copy feedback
 └─ script[src="main.js?v=…" defer]
@@ -286,7 +286,7 @@ whole site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.22.3` (bump with every release) |
+| Cache name | `portfolio-1.22.4` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (18 entries) | `./`, `index.html`, `resume.pdf`, `privacy/index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, `assets/gunjan-drone.webp`, five `assets/fonts/*.woff2` |
@@ -307,7 +307,7 @@ whole site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.3` becomes `portfolio-1.23.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.22.4` becomes `portfolio-1.23.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
@@ -315,7 +315,7 @@ Vercel answers with `Cache-Control: public, max-age=0, must-revalidate`, so HTML
 request while the service worker still serves its cached copy until the new worker activates.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.22.3` with 18 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.22.4` with 18 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project and
 privacy pages were controlled by the same root worker.
 
@@ -364,7 +364,7 @@ privacy pages were controlled by the same root worker.
   achievements and the Resume social link. Zero `<!-- TODO: resume … -->` markers remain; the
   marker convention stays for future changes.
 * Numbers shown: focus areas 04, public projects 15+, year of study 03 (third year B.Tech ECM,
-  2024 to 2028), 7,500+ LinkedIn connections. Status wording: hero and footer use the short `seeking a paid internship · available now`; `llms.txt`, `llms-full.txt`, `agent.txt`, OG/JSON-LD carry the full `seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now` line. The Contact section intentionally has no repeated status line; its drone photo sits in a rounded framed card with a dashed outer ring, accent dot and caption, right aligned on desktop and centered when stacked on tablet and phone.
+  2024 to 2028), 8,000+ LinkedIn connections. Status wording: hero and footer use the short `seeking a paid internship · available now`; `llms.txt`, `llms-full.txt`, `agent.txt`, OG/JSON-LD carry the full `seeking a paid internship in ML, computer vision or robotics, remote or Delhi NCR, available now` line. The Contact section intentionally has no repeated status line; its drone photo sits in a rounded framed card with a dashed outer ring, accent dot and caption, right aligned on desktop and centered when stacked on tablet and phone.
 * Project copy must stay traceable to each repo README; papers link to real arXiv/HF/ISO/NIST
   pages.
 * Voice rules (see `AGENTS.md`): first person, plain, no hyphens or dashes in visible copy (short
